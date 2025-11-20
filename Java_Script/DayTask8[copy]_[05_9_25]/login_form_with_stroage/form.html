@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Form</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="DataTables/datatables.min.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="DataTables/datatables.min.js"></script>
+<script src="app.js"></script>
+</head>
+<body class="bg-gray-100 p-8">
+<h2 class="text-2xl font-bold mb-4">User Form</h2>
+<button id="logoutBtn" class="bg-red-500 text-white p-2 rounded mb-4">Logout</button>
+
+<form id="userForm" class="bg-white p-6 rounded shadow-md mb-6">
+<div class="mb-4">
+<label>Name:</label>
+<input type="text" id="name" class="border p-2 w-full" required>
+</div>
+<div class="mb-4">
+<label>Email:</label>
+<input type="email" id="email" class="border p-2 w-full" required>
+</div>
+<div class="mb-4">
+<label>Mobile:</label>
+<input type="text" id="mobile" class="border p-2 w-full" required>
+</div>
+<div class="mb-4">
+<label>Address:</label>
+<textarea id="address" class="border p-2 w-full" required></textarea>
+</div>
+<div class="mb-4">
+<label>Date of Birth:</label>
+<input type="date" id="dob" class="border p-2 w-full" required>
+</div>
+<button type="submit" class="bg-green-500 text-white p-2 rounded">Submit</button>
+</form>
+
+<table id="userTable" class="display w-full">
+<thead>
+<tr>
+<th>Name</th><th>Email</th><th>Mobile</th><th>Address</th><th>Date of Birth</th><th>Edit</th><th>Delete</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</body>
+</html>

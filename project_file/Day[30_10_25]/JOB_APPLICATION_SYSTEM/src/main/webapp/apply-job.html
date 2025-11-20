@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Apply for Job | JobBoard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="stylesheet" href="css/custom-bs.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+    .apply-box { background: #fff; border-radius: 10px; padding: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-width: 700px; margin: auto; }
+    label span { color: red; }
+    small.text-red { color: red; display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-navbar mt-3">
+    <div class="container-fluid">
+      <div class="row align-items-center">
+        <div class="site-logo col-6"><a href="user_dashboard.html">JobBoard</a></div>
+        <nav class="mx-auto site-navigation">
+          <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
+            <li><a href="user_dashboard.html">Home</a></li>
+            <li><a href="my-applications.html">My Applications</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div class="container mt-5 mb-5">
+   <!-- replace your Back link / button with this -->
+<a id="backBtn" class="back-btn mb-4 d-inline-flex align-items-center" href="UserDashboard.html">
+  <span class="icon-arrow-left mr-2"></span> Back to Jobs
+</a>
+
+
+    <div class="apply-box">
+      <h4 class="text-center text-primary mb-4">Apply for this Job</h4>
+
+      <form id="applyForm" enctype="multipart/form-data">
+
+      
+
+        <input type="hidden" id="jobId" name="jobId">
+
+        <label>Full Name <span>*</span></label>
+        <input type="text" id="applicantName" name="applicantName" class="form-control mb-2" required>
+        <small id="nameError" class="text-red"></small>
+
+        <label>Email <span>*</span></label>
+        <input type="email" id="applicantEmail" name="applicantEmail" class="form-control mb-2"required>
+        <small id="emailError" class="text-red"></small>
+
+        <label>Phone <span>*</span></label>
+        <input type="text" id="applicantPhone" name="applicantPhone" class="form-control mb-2" maxlength="10" required>
+        <small id="phoneError" class="text-red"></small>
+
+        <label>Qualification <span>*</span></label>
+        <input type="text" id="qualification" name="qualification" class="form-control mb-2" required>
+        <small id="qualificationError" class="text-red"></small>
+
+        <label>Skills <span>*</span></label>
+        <select id="skills" name="skills" class="form-control mb-2" required>
+          <option value="">Select Skill</option>
+          <option>Java</option>
+          <option>Python</option>
+          <option>HTML</option>
+          <option>CSS</option>
+          <option>JavaScript</option>
+          <option>SQL</option>
+        </select>
+        <small id="skillsError" class="text-red"></small>
+
+        <label>Location <span>*</span></label>
+        <input type="text" id="location" name="location" class="form-control mb-2" required>
+        <small id="locationError" class="text-red"></small>
+
+        <label>Cover Letter</label>
+        <textarea id="coverLetter" name="coverLetter" class="form-control mb-3"></textarea>
+
+        <label>Resume <span>*</span></label>
+        <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" class="form-control mb-3">
+        <small id="resumeError" class="text-red"></small>
+
+        <button type="submit" class="btn btn-primary w-100">Submit Application</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer text-center">
+    <p>&copy; <script>document.write(new Date().getFullYear());</script> JobBoard. All Rights Reserved.</p>
+  </footer>
+  
+  
+  
+  
+  
+<script>
+$(document).ready(function() {
+
+  const params = new URLSearchParams(window.location.search);
+  const jobId = params.get("jobId");
+  $("#jobId").val(jobId);
+  const contextPath="/JOB_APPLICATION_SYSTEM";
+ 
+  function applyNow(jobId) {
+	   
+	    fetch("SessionCheckServlet", {
+	      method: "GET",
+	      credentials: "include"   
+	    })
+	    .then(res => res.json())
+	    .then(data => {
+	      if (data.loggedIn) {
+
+	        window.location.href = "apply.html?jobId=" + jobId;
+	      } else {
+	        if (confirm("You need to login to apply for this job. Would you like to go to the login page?")) {
+	          window.location.href = "login.html?redirect=" + encodeURIComponent(window.location.href);
+	        }
+	      }
+	    })
+	    .catch(err => {
+	      console.error("Session check failed:", err);
+	      alert("Error checking login status.");
+	    });
+	  }
+});
+</script>
+<!--  
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const jobId = params.get("jobId");
+    $("#jobId").val(jobId);
+    $("#backBtn").attr("href", "job-details.html?jobId=" + jobId);
+
+    // Inline Validation (copied logic from your registration form)
+    function showError(id, msg) { $("#" + id).removeClass("hidden").text(msg).show(); }
+    function hideError(id) { $("#" + id).hide(); }
+
+    $("#applyForm").on("submit", function(e) {
+      e.preventDefault();
+      let valid = true;
+
+      const name = $("#applicantName").val().trim();
+      if (name === "" || !/^[A-Za-z\s]+$/.test(name)) {
+        showError("nameError", "Name should contain only letters.");
+        valid = false;
+      } else hideError("nameError");
+
+      const email = $("#applicantEmail").val().trim();
+      if (email === "" || !/^[^@]+@[^@]+\.[a-z]{2,}$/.test(email)) {
+        showError("emailError", "Enter valid email.");
+        valid = false;
+      } else hideError("emailError");
+
+      const phone = $("#applicantPhone").val();
+      if (phone.length !== 10) {
+        showError("phoneError", "Phone must be 10 digits.");
+        valid = false;
+      } else hideError("phoneError");
+
+      const qualification = $("#qualification").val().trim();
+      if (qualification === "") {
+        showError("qualificationError", "Qualification required.");
+        valid = false;
+      } else hideError("qualificationError");
+
+      const skills = $("#skills").val();
+      if (!skills) {
+        showError("skillsError", "Select a skill.");
+        valid = false;
+      } else hideError("skillsError");
+
+      const location = $("#location").val().trim();
+      if (location === "") {
+        showError("locationError", "Enter location.");
+        valid = false;
+      } else hideError("locationError");
+
+      const resume = $("#resumeFile")[0].files[0];
+      if (!resume) {
+        showError("resumeError", "Please upload resume.");
+        valid = false;
+      } else hideError("resumeError");
+
+      if (valid) {
+        const formData = new FormData(this);
+        $.ajax({
+        	  url: "ApplyJobServlet",
+        	  type: "POST",
+        	  data: new FormData($("#applyForm")[0]),
+        	  processData: false,
+        	  contentType: false,
+        	  xhrFields: { withCredentials: true }, 
+        	  success: function(response) {
+        	    alert(response);
+        	  },
+        	  error: function() {
+        	    alert("Something went wrong while applying!");
+        	  }
+        	});
+      }
+    });
+  </script>-->
+  <script src="js/form-protection.js"></script>
+  <script>
+  
+  $(document).ready(function() {
+    const params = new URLSearchParams(window.location.search);
+    const jobId = params.get("jobId");
+    $("#jobId").val(jobId);
+
+    $("#applyForm").on("submit", function(e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      formData.append("jobId", jobId);
+
+      $.ajax({
+        url: "ApplyJobServlet",
+        type: "POST",
+        data: formData,
+        processData: false,
+        contentType: false,
+        xhrFields: { withCredentials: true }, // This keeps session cookies!
+        success: function(response) {
+          alert(response);
+          if (response.includes("SUCCESS")) {
+            window.location.href = "UserDashboard.html";
+          }
+        },
+        error: function() {
+          alert(" Something went wrong while applying!");
+        }
+      });
+    });
+  });
+  </script>
+
+
+  
+  
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <h1>Memory Management</h1>
+
+    <button id="myButton">Click me</button>
+    <p id="message">You have clicked the button 0 times.</p>
+
+    <script>
+
+        //stack 1 
+        let n1 = 10;
+        let n2 = n1; //10
+        n2 = 20;
+        console.log(n1); //will print 10 
+
+        //heap memory 2
+        let obj1 = { name: "Ajay" };
+        let obj2 = obj1;
+        obj2.name = "Vijay";
+        console.log(obj1.name);//vijay
+
+        //Closures
+        function myCounter() {
+            let counter = 0;
+            return function () {
+                counter++;
+                return counter;
+            };
+        }
+        const add = myCounter();
+        console.log(add());//1
+        console.log(add());//2
+        console.log(add());
+
+        //
+        function outer() {
+            let outerVar = "I'm in the outer scope!";
+            function inner() {
+                console.log(outerVar);
+                outerVar = "Updated"
+            }
+            return inner;
+        }
+        const closure = outer();
+        closure();
+        closure();
+
+
+        // event listener
+        const button = document.getElementById('myButton');
+        const message = document.getElementById('message');
+
+        let clickCount = 0;
+        function handleClick() {
+            clickCount++;
+            message.innerText = `You have clicked the button ${clickCount} times.`;
+            if (clickCount === 2) {
+                button.removeEventListener('click', handleClick);
+                message.innerText = 'You clicked the button 2 times. Event listener removed!';
+            }
+        }
+        button.addEventListener('click', handleClick);
+
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,5 @@
+2025-09-25 15:30:58 DEBUG Main:14 - This is a DEBUG message.
+2025-09-25 15:30:58 INFO  Main:15 - This is an INFO message.
+2025-09-25 15:30:58 WARN  Main:16 - This is a WARN message.
+2025-09-25 15:30:58 ERROR Main:17 - This is an ERROR message.
+2025-09-25 15:30:58 FATAL Main:18 - This is a FATAL message.

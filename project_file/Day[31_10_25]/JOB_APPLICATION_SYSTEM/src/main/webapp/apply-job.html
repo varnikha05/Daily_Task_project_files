@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Apply for Job | JobBoard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="stylesheet" href="css/custom-bs.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+    .apply-box { background: #fff; border-radius: 10px; padding: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-width: 700px; margin: auto; }
+    label span { color: red; }
+    small.text-red { color: red; display: none; }
+  </style>
+</head>
+<body>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    fetch("SessionCheckServlet", { method: "GET", credentials: "include" })
+        .then(res => res.json())
+        .then(data => {
+            if (!data.loggedIn || data.role !== "user") {
+                // Auto redirect to login on session expire
+                window.location.href = "login.html";
+            }
+        })
+        .catch(err => {
+            window.location.href = "login.html";
+        });
+});
+</script>
+
+
+  <!-- HEADER -->
+  <header class="site-navbar mt-3">
+    <div class="container-fluid">
+      <div class="row align-items-center">
+        <div class="site-logo col-6"><a href="user_dashboard.html">JobBoard</a></div>
+        <nav class="mx-auto site-navigation">
+          <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
+            <li><a href="user_dashboard.html">Home</a></li>
+            <li><a href="my-applications.html">My Applications</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div class="container mt-5 mb-5">
+   <!-- replace your Back link / button with this -->
+<a id="backBtn" class="back-btn mb-4 d-inline-flex align-items-center" href="UserDashboard.html">
+  <span class="icon-arrow-left mr-2"></span> Back to Jobs
+</a>
+
+
+    <div class="apply-box">
+      <h4 class="text-center text-primary mb-4">Apply for this Job</h4>
+
+    <!--    <form id="applyForm" enctype="multipart/form-data"> -->
+
+ <form id="applyForm" action="ApplyJobServlet" method="post" enctype="multipart/form-data">
+
+      
+
+        <input type="hidden" id="jobId" name="jobId">
+
+        <label>Full Name <span>*</span></label>
+        <input type="text" id="applicantName" name="applicantName" class="form-control mb-2" required>
+        <small id="nameError" class="text-red"></small>
+
+        <label>Email <span>*</span></label>
+        <input type="email" id="applicantEmail" name="applicantEmail" class="form-control mb-2"required>
+        <small id="emailError" class="text-red"></small>
+
+        <label>Phone <span>*</span></label>
+        <input type="text" id="applicantPhone" name="applicantPhone" class="form-control mb-2" maxlength="10" required>
+        <small id="phoneError" class="text-red"></small>
+
+        <label>Qualification <span>*</span></label>
+        <input type="text" id="qualification" name="qualification" class="form-control mb-2" required>
+        <small id="qualificationError" class="text-red"></small>
+
+        <label>Skills <span>*</span></label>
+        <select id="skills" name="skills" class="form-control mb-2" required>
+          <option value="">Select Skill</option>
+          <option>Java</option>
+          <option>Python</option>
+          <option>HTML</option>
+          <option>CSS</option>
+          <option>JavaScript</option>
+          <option>SQL</option>
+        </select>
+        <small id="skillsError" class="text-red"></small>
+
+        <label>Location <span>*</span></label>
+        <input type="text" id="location" name="location" class="form-control mb-2" required>
+        <small id="locationError" class="text-red"></small>
+
+        <label>Cover Letter</label>
+        <textarea id="coverLetter" name="coverLetter" class="form-control mb-3"></textarea>
+
+        <label>Resume <span>*</span></label>
+        <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" class="form-control mb-3">
+        <small id="resumeError" class="text-red"></small>
+
+        <button type="submit" class="btn btn-primary w-100">Submit Application</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer text-center">
+    <p>&copy; <script>document.write(new Date().getFullYear());</script> JobBoard. All Rights Reserved.</p>
+  </footer>
+  
+  
+  
+<script>
+$(document).ready(function() {
+
+  // Get jobId from URL
+  const params = new URLSearchParams(window.location.search);
+  const jobId = params.get("jobId");
+
+  //  Assign to hidden field
+  $("#jobId").val(jobId);
+
+  // Submit handler
+  $("#applyForm").on("submit", function(e) {
+    e.preventDefault();
+
+    if (!jobId || jobId === "null") {
+      alert("Invalid job ID.");
+      return;
+    }
+
+    const formData = new FormData(this);
+    formData.append("jobId", jobId);
+
+    $.ajax({
+      url: "ApplyJobServlet",
+      type: "POST",
+      data: formData,
+      processData: false,
+      contentType: false,
+      xhrFields: { withCredentials: true },
+      success: function(response) {
+        alert(response);
+
+        if (response.includes("SUCCESS") || response.includes("Applied")) {
+          window.location.href = "UserDashboard.html";
+        }
+      },
+      error: function() {
+        alert("Something went wrong while applying!");
+      }
+    });
+  });
+
+});
+</script>
+
+
+  
+  
+</body>
+</html>

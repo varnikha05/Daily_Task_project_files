@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Plugins -->
+    <link href="plugin/DataTables/datatables.min.css" rel="stylesheet">
+    <link href="plugin/jquery-ui-1.14.1.custom/jquery-ui.min.css" rel="stylesheet">
+    <link href="plugin/jQuery-MultiSelect-master/jquery.multiselect.css" rel="stylesheet">
+    <link href="plugin/Dynamic-Autocomplete-Tag-Input-Plugin-For-jQuery-Tokenize2/tokenize2.css" rel="stylesheet">
+    <link href="plugin/morris.js-master/morris.js-master/morris.css" rel="stylesheet">
+
+    <!-- jQuery -->
+    <script src="plugin/jquery-3.7.1.min.js"></script>
+    <script src="plugin/DataTables/datatables.min.js"></script>
+    <script src="plugin/jquery-ui-1.14.1.custom/jquery-ui.min.js"></script>
+    <script src="plugin/jQuery-MultiSelect-master/jquery.multiselect.js"></script>
+    <script src="plugin/deselect-radio-buttons/deselectable-radio-buttons.js"></script>
+      <script src="plugin/Dynamic-Autocomplete-Tag-Input-Plugin-For-jQuery-Tokenize2/tokenize2.js"></script>
+      <script src="plugin/morris.js-master/morris.js-master/morris.js"></script>
+</head>
+
+<body class="bg-gray-100 p-6">
+
+    <!-- Form Section -->
+    <div class="max-w-3xl mx-auto bg-white rounded-xl shadow p-8">
+        <div class="items-center mb-6">
+            <img src="hiring.png" alt="Hiring">
+        </div>
+
+        <div class="items-center mb-8">
+            <div>
+                <h1 class="text-3xl text-center font-bold p-6">Job Application Form</h1>
+                <p class=" text-center  text-gray-600"> Please fill out the form below to apply for the job. Fields
+                    with * are required.</p>
+            </div>
+        </div>
+
+        <form id="dynamicForm" class="space-y-4">
+
+        </form>
+        <div class="mt-4">
+            <button id="submitBtn" type="button" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">
+                Submit Application
+            </button>
+        </div>
+    </div>
+
+    <!-- Data Table Section -->
+     <div id="submissionTable" class="mt-10 overflow-x-auto"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>

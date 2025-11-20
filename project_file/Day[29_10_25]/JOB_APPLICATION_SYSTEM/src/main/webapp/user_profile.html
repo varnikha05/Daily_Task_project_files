@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Profile</title>
+ 
+  <link rel="stylesheet" href="css/custom-bs.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+	 
+	<body>
+	 <div class="container mt-4">
+	<button onclick="history.back()" class="btn btn-outline-secondary mb-2">← Back</button>
+	<h3>My Profile</h3>
+	<hr>
+	<form id="profileForm" enctype="multipart/form-data">
+	<div class="form-group">
+	<label>Name</label>
+	<input id="name" class="form-control" disabled>
+	</div>
+	<div class="form-group">
+	<label>Email</label>
+	<input id="email" class="form-control" disabled>
+	</div>
+	<div class="form-group">
+	<label>Mobile Number</label>
+	<input id="phone" name="phone" class="form-control" required>
+	</div>
+	<div class="form-group">
+	<label>Skills</label>
+	<input id="skills" name="skills" class="form-control" placeholder="Java, HTML, SQL">
+	</div>
+	<div class="form-group">
+	<label>Upload New Resume (optional)</label>
+	<input type="file" id="resume" name="resume" class="form-control">
+	</div>
+	<button class="btn btn-success btn-block">Update Profile</button>
+	</form>
+	</div>
+	<script>
+	window.onload = function() {
+	  fetch("/JOB_APPLICATION_SYSTEM/UserProfileServlet", { credentials: "include" })
+	    .then(r => r.json())
+	    .then(data => {
+	      if (!data.loggedIn) {
+	        alert("Please login again.");
+	        location.href = "user_login.html";
+	        return;
+	      }
+	      document.getElementById("name").value = data.fullName;
+	      document.getElementById("email").value = data.email;
+	      document.getElementById("phone").value = data.phone || "";
+	      document.getElementById("skills").value = data.skills || "";
+	    });
+	};
+	document.getElementById("profileForm").onsubmit = function(e) {
+	  e.preventDefault();
+	  let formData = new FormData(this);
+	  fetch("/JOB_APPLICATION_SYSTEM/UserProfileUpdateServlet", {
+	    method: "POST",
+	    body: formData,
+	    credentials: "include"
+	  })
+	  .then(r => r.json())
+	  .then(j => {
+	    if (j.ok) {
+	      alert("Profile Updated Successfully");
+	    } else {
+	      alert("Update failed");
+	    }
+	  });
+	};
+	</script> 
+</body>
+</html>
+ 

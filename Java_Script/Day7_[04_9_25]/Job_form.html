@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Application Form</title>
+ 
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+ 
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+ 
+  <!-- datepicker -->
+  <link rel="stylesheet" href="jquery-ui-1.14.1.custom/jquery-ui.min.css">
+  <script src="jquery-ui-1.14.1.custom/jquery-ui.min.js"></script>
+ 
+  <!-- Multiselect plugin -->
+  <link rel="stylesheet" href="jQuery-MultiSelect-master/jquery.multiselect.css">
+  <script src="jQuery-MultiSelect-master/jquery.multiselect.js"></script>
+ 
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+ 
+  <style>
+    body {
+      background-image: url('3.jfif');
+      background-size: cover;
+      background-position: center;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start py-10">
+  <div class="bg-white bg-opacity-90 p-8 rounded-lg shadow-lg w-full max-w-4xl">
+    <h2 class="text-2xl font-bold mb-6 text-center text-blue-600" id="formTitle">Job Application Form</h2>
+ 
+    <!-- Dynamic form will render here -->
+    <form id="dynamicForm" class="space-y-6"></form>
+ 
+   
+    <canvas id="experienceChart" class="mt-10"></canvas>
+ 
+    <!-- Table -->
+    <div id="submissionTable" class="mt-10 overflow-x-auto"></div>
+  </div>
+ 
+  <!-- JS -->
+  <script src="script.js"></script>
+</body>
+</html>
+ 

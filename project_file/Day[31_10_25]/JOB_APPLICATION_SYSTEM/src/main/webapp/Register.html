@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Registration | JobBoard</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <!-- MultiSelect Plugin -->
+  <link rel="stylesheet" href="plugin/jQuery-MultiSelect-master/jquery.multiselect.css">
+  <script src="plugin/jQuery-MultiSelect-master/jquery.multiselect.js"></script>
+  <script src="js/form-protection.js"></script>
+  
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+ 
+    header.site-navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: white;
+      border-bottom: 1px solid #ddd;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      padding: 15px 0;
+    }
+    header a {
+      text-decoration: none;
+      color:#89ba16;
+      font-weight: bold;
+    }
+    header nav a {
+      margin-left: 20px;
+      color: #424242;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    header nav a:hover {
+      color: #89ba16;
+    }
+ 
+    body {
+      padding-top: 90px; 
+    }
+    footer {
+      background-color: #424242;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body class="bg-gray-100">
+
+  <!-- head-->
+  <header class="site-navbar">
+    <div class="container mx-auto flex justify-between items-center px-6">
+      <a href="index.html" class="text-2xl font-bold">JobBoard</a>
+      <nav>
+        <a href="index.html">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <!--register form -->
+  <div class="flex items-center justify-center min-h-screen">
+    <div class="bg-white p-8 rounded-2xl shadow-lg w-full max-w-md">
+      <h2 class="text-2xl font-bold text-center text-blue-700 mb-6">User Registration</h2>
+
+		<form id="registerForm" action="register"  method="post" enctype="multipart/form-data">
+       
+        <label class="block font-medium text-gray-700">name<span class="text-red-500">*</span></label>
+        <input type="text" id="full_name" name="full_name"  class="border border-gray-300 rounded-lg w-full p-2 focus:outline-blue-500" maxlength="100" placeholder="Enter your name">
+        <small class="text-red-500 hidden" id="nameError"></small>
+
+        
+        <label class="block font-medium text-gray-700 mt-3">Email <span class="text-red-500">*</span></label>
+        <input type="email" id="email" name="email" class="border border-gray-300 rounded-lg w-full p-2 focus:outline-blue-500" placeholder="Enter your email">
+        <small class="text-red-500 hidden" id="emailError"></small>
+
+       
+        <label class="block font-medium text-gray-700 mt-3">Password <span class="text-red-500">*</span></label>
+        <input type="password" id="password" name="password" class="border border-gray-300 rounded-lg w-full p-2 focus:outline-blue-500" placeholder="Enter password">
+        <small class="text-red-500 hidden" id="passwordError"></small>
+
+       
+        <label class="block font-medium text-gray-700 mt-3">Phone <span class="text-red-500">*</span></label>
+        <input type="text" id="phone" name="phone" maxlength="10" class="border border-gray-300 rounded-lg w-full p-2 focus:outline-blue-500" placeholder="Enter phone number">
+        <small class="text-red-500 hidden" id="phoneError"></small>
+
+       
+        <label class="block font-medium text-gray-700 mt-3">Gender</label>
+        <select id="gender" name="gender" class="border border-gray-300 rounded-lg w-full p-2 focus:outline-blue-500">
+          <option value="">Select Gender</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <!-- Qualification -->
+        <label class="block font-medium text-gray-700 mt-3">Qualification</label>
+        <input type="text" id="qualification" name="qualification" class="border border-gray-300 rounded-lg w-full p-2 focus:outline-blue-500" placeholder="Qualification">
+
+        <!-- Skills -->
+        <label class="block font-medium text-gray-700 mt-3">Skills <span class="text-red-500">*</span></label>
+        <select id="skills" name="skills[]" multiple class="border border-gray-300 rounded-lg w-full p-2">
+          <option value="Java">Java</option>
+          <option value="Python">Python</option>
+          <option value="HTML">HTML</option>
+          <option value="CSS">CSS</option>
+          <option value="JavaScript">JavaScript</option>
+          <option value="SQL">SQL</option>
+        </select>
+        <small class="text-red-500 hidden" id="skillsError"></small>
+
+        <!-- Resume -->
+        <label class="block font-medium text-gray-700 mt-3">Resume <span class="text-red-500">*</span></label>
+        <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" class="border border-gray-300 rounded-lg w-full p-2 focus:outline-blue-500">
+        <small class="text-red-500 hidden" id="resumeError"></small>
+
+        <button type="submit" class="w-full mt-5 bg-blue-600 text-white font-semibold py-2 rounded-lg hover:bg-blue-700">Register</button>
+      </form>
+
+      <p class="text-center text-sm mt-3">Already have an account? <a href="login.html" class="text-blue-600 hover:underline">Login</a></p>
+    </div>
+  </div>
+
+  <!-- FOOTER  -->
+  <footer>
+    <p>&copy; 2025 JobBoard. All Rights Reserved.</p>
+  </footer>
+
+ 
+  
+  
+  
+  <script>
+  
+  
+    $(document).ready(function () {
+    
+      $('#skills').multiselect({
+        columns: 1,
+        placeholder: 'Select your skills',
+        search: true,
+        selectAll: false
+      });
+
+      
+  // Name Validation
+  
+$("#full_name").on("input", function () {
+    const name = $(this).val().trim();
+  
+    if (name === "") {
+  
+      $("#nameError").removeClass("hidden").text("Name should not be empty.");
+  
+    } else if (!/^[A-Za-z\s]{1,100}$/.test(name)) {
+  
+      $("#nameError").removeClass("hidden").text("Invalid input — numbers & special characters not allowed.");
+  
+    } else {
+  
+      $("#nameError").addClass("hidden");
+  
+    }
+  
+  });
+  
+ 
+  
+  // Email Validation
+  
+  $("#email").on("input", function () {
+  
+    const email = $(this).val();
+  
+    const valid = /^[a-zA-Z0-9._%+-]{2,}@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email);
+  
+    if (email === "") {
+  
+      $("#emailError").removeClass("hidden").text("Email should not be empty.");
+  
+    } else if (!valid) {
+  
+      $("#emailError").removeClass("hidden").text("Invalid email format (must include @ and domain).");
+  
+    } else {
+  
+      $("#emailError").addClass("hidden");
+  
+    }
+  
+  });
+  
+ 
+  
+  // Password Validation
+  
+  $("#password").on("input", function () {
+  
+    const password = $(this).val();
+  
+    const valid = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\W).{6,}$/.test(password);
+  
+    if (password === "") {
+  
+      $("#passwordError").removeClass("hidden").text("Password should not be empty.");
+  
+    } else if (!valid) {
+  
+      $("#passwordError").removeClass("hidden").text("Password ≥6 chars, 1 uppercase, 1 lowercase & 1 special character.");
+  
+    } else {
+  
+      $("#passwordError").addClass("hidden");
+  
+    }
+  
+  });
+  
+ 
+  
+  // Phone Validation
+  
+  $("#phone").on("input", function () {
+  
+    let phone = $(this).val().replace(/\D/g, "");
+  
+    if (phone.length > 10) phone = phone.slice(0, 10);
+  
+    $(this).val(phone);
+  
+ 
+  
+    if (phone === "") {
+  
+      $("#phoneError").removeClass("hidden").text("Phone should not be empty.");
+  
+    } else if (phone.length < 10) {
+  
+      $("#phoneError").removeClass("hidden").text("Phone must be 10 digits.");
+  
+    } else {
+  
+      $("#phoneError").addClass("hidden");
+  
+    }
+  
+  });
+  
+ 
+  
+  // Form Submit Validation
+  
+  $("#registerForm").on("submit", function (e) {
+  
+    e.preventDefault();
+  
+    let valid = true;
+  
+ 
+  
+    // Name
+  
+    const nameVal = $("#full_name").val().trim();
+  
+    if (nameVal === "" || !/^[A-Za-z\s]{1,100}$/.test(nameVal)) {
+  
+      valid = false;
+  
+      $("#nameError").removeClass("hidden").text(nameVal === "" ? "Name should not be empty." : "Invalid input — numbers & special characters not allowed.");
+  
+    }
+  
+ 
+  
+    // Email
+  
+    const emailVal = $("#email").val().trim();
+  
+    const emailValid = /^[a-zA-Z0-9._%+-]{2,}@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(emailVal);
+  
+    if (emailVal === "" || !emailValid) {
+  
+      valid = false;
+  
+      $("#emailError").removeClass("hidden").text(emailVal === "" ? "Email should not be empty." : "Invalid email format.");
+  
+    }
+  
+ 
+  
+    // Password
+  
+    const passwordVal = $("#password").val();
+  
+    const passwordValid = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\W).{6,}$/.test(passwordVal);
+  
+    if (passwordVal === "" || !passwordValid) {
+  
+      valid = false;
+  
+      $("#passwordError").removeClass("hidden").text(passwordVal === "" ? "Password should not be empty." : "Password ≥6 chars, 1 uppercase, 1 lowercase & 1 special char.");
+  
+    }
+    // Phone
+  
+    const phoneVal = $("#phone").val();
+  
+    if (phoneVal === "" || phoneVal.length !== 10) {
+  
+      valid = false;
+  
+      $("#phoneError").removeClass("hidden").text(phoneVal === "" ? "Phone should not be empty." : "Phone must be 10 digits.");
+  
+    }
+  
+    // Skills
+  
+    const skillsSelected = $("#skills option:selected").length;
+  
+  if (skillsSelected < 2) {
+  
+    valid = false;
+  
+    $("#skillsError").removeClass("hidden").text("Select at least 2 skills.");
+  
+  } else {
+  
+    $("#skillsError").addClass("hidden");
+  
+  }
+    // Resume
+  
+    const resumeFile = $("#resume")[0].files[0];
+  
+    if (!resumeFile) {
+  
+      valid = false;
+  
+      $("#resumeError").removeClass("hidden").text("Please upload your resume.");
+  
+    } else {
+  
+      const allowedExt = ["pdf","doc","docx"];
+  
+      const ext = resumeFile.name.split(".").pop().toLowerCase();
+  
+      if (!allowedExt.includes(ext)) {
+  
+        valid = false;
+  
+        $("#resumeError").removeClass("hidden").text("Allowed formats: PDF, DOC, DOCX only.");
+  
+      } else {
+  
+        $("#resumeError").addClass("hidden");
+  
+      }
+  
+    }
+   
+    
+    if (valid) {
+    	  // Prepare form data
+    	  const formData = new FormData(this);
+    	  
+    	
+          $.ajax({
+              url: 'register',
+              type: 'POST',
+              data: formData,
+              processData: false,
+              contentType: false,
+              success: function(response) {
+                  if (response.trim() === "success") {
+                      alert("Registration Successful! Redirecting to login page...");
+                      $("#registerForm")[0].reset();
+                      $("small").addClass("hidden");
+                      $("#skills").multiselect('reset');
+                      setTimeout(function() {
+    	       		   window.location.href = "login.html";
+    	     	 	  }, 2000);
+    	    		  } else {
+    	  		      alert("Registration Failed!\n\n" + response);
+    	      }
+    	    },
+    	    error: function() {
+    	      alert("Error occurred! Try again.");
+    	    }
+    	  });
+    	}
+
+     });
+    });
+  </script>
+  
+</body>
+</html>

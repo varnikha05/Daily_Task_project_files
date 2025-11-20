@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Edit Job | JobBoard</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+ 
+    <!-- THEME STYLES -->
+    <link rel="stylesheet" href="css/custom-bs.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+ 
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+ 
+    <style>
+      body { padding-top: 80px; background-color: #f8f9fa; }
+      form input, form textarea, form select { margin-bottom: 10px; }
+      .form-container {
+        max-width: 800px;
+        margin: auto;
+        padding: 30px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      }
+    </style>
+  </head>
+ 
+  <body>
+  <script>
+  document.documentElement.style.visibility = 'hidden';
+
+  (function () {
+    fetch('SessionCheckServlet')
+      .then(res => res.json())
+      .then(data => {
+        if (!data.loggedIn || data.role !== 'recruiter') {
+          window.location.replace('employee-login.html');
+        } else {
+          document.documentElement.style.visibility = 'visible';
+        }
+      })
+      .catch(() => window.location.replace('employee-login.html'));
+  })();
+</script>
+  
+ 
+    <!-- NAVBAR -->
+    <header class="site-navbar mt-3">
+      <div class="container-fluid">
+        <div class="row align-items-center">
+          <div class="site-logo col-6"><a href="index.html">JobBoard</a></div>
+          <nav class="mx-auto site-navigation">
+            <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
+              <li><a href="recruiter_dashboard.html">Dashboard</a></li>
+              <li><a href="post-job.html">Post a Job</a></li>
+              <li class="active"><a href="recruiter-applications.html">Manage Jobs</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+ 
+    <section class="site-section">
+      <div class="container">
+        <div class="form-container">
+          <h2 class="text-center text-primary mb-4">Edit Job</h2>
+ 
+          <form id="editJobForm" method="post" action="EditJobServlet">
+            <input type="hidden" id="jobId" name="jobId">
+ 
+          <div class="form-group">
+    <label>Title</label>
+    <input type="text" class="form-control" id="title" name="title" required>
+  </div>
+
+  <div class="form-group">
+    <label>Description</label>
+    <textarea class="form-control" id="description" name="description" rows="4" required></textarea>
+  </div>
+
+  <div class="form-group">
+    <label>Location</label>
+    <input type="text" class="form-control" id="location" name="location">
+  </div>
+
+  <div class="form-group">
+    <label>Experience</label>
+    <input type="text" class="form-control" id="experience" name="experience">
+  </div>
+
+  <div class="form-group">
+    <label>Salary</label>
+    <input type="text" class="form-control" id="salary" name="salary">
+  </div>
+
+  <div class="form-group">
+    <label>Skills</label>
+    <input type="text" class="form-control" id="skills" name="skills">
+  </div>
+
+  <div class="form-group">
+    <label>Status</label>
+    <select class="form-control" id="status" name="status">
+      <option value="Active">Active</option>
+      <option value="Closed">Closed</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Job Type</label>
+    <input type="text" class="form-control" id="jobType" name="jobType">
+  </div>
+
+  <div class="form-group">
+    <label>Company Name</label>
+    <input type="text" class="form-control" id="companyName" name="companyName">
+  </div>
+
+  <div class="form-group">
+    <label>Company Website</label>
+    <input type="text" class="form-control" id="companyWebsite" name="companyWebsite">
+  </div>
+
+  <div class="form-group">
+    <label>Company Description</label>
+    <textarea class="form-control" id="companyDescription" name="companyDescription" rows="3"></textarea>
+  </div>
+
+  <div class="form-group">
+    <label>Closing Date</label>
+    <input type="date" class="form-control" id="closing_date" name="closing_date">
+  </div>
+
+  <button type="submit" class="btn btn-primary w-100 mt-3">Save Changes</button>
+</form>
+        </div>
+      </div>
+    </section>
+ 
+    <footer class="site-footer">
+      <div class="container text-center">
+        <p class="copyright">
+          &copy; <script>document.write(new Date().getFullYear());</script> JobBoard. All Rights Reserved.
+        </p>
+      </div>
+    </footer>
+ 
+   
+    <script>
+      $(document).ready(function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const jobId = urlParams.get('jobId');
+ 
+        if (!jobId) {
+          Swal.fire({
+            icon: 'error',
+            title: 'Invalid Job ID',
+            text: 'Invalid job ID.',
+            confirmButtonColor: '#28a745'
+          });
+          return;
+        }
+ 
+        $.ajax({
+          url: "EditJobServlet",
+          type: "GET",
+          data: { jobId: jobId },
+          dataType: "json",
+          success: function(job) {
+        	  if (job.error) {
+        	    Swal.fire({
+        	      icon: 'error',
+        	      title: 'Error',
+        	      text: job.error,
+        	      confirmButtonColor: '#28a745'
+        	    });
+        	    return;
+        	  }
+        	  $("#jobId").val(job.jobId);
+        	  $("#title").val(job.title);
+        	  $("#description").val(job.description.replace(/<[^>]*>/g, ""));
+        	  $("#location").val(job.location);
+        	  $("#experience").val(job.experience);
+        	  $("#salary").val(job.salary);
+        	  $("#skills").val(job.skills);
+        	  $("#status").val(job.status);
+        	  $("#jobType").val(job.jobType);
+        	  $("#companyName").val(job.companyName);
+        	  $("#companyWebsite").val(job.companyWebsite);
+        	  $("#companyDescription").val(job.companyDescription.replace(/<[^>]*>/g, ""));
+        	  if (job.closingDate) {
+        	    $("#closing_date").val(job.closingDate);
+        	  }
+        	},
+          error: function() {
+            Swal.fire({
+              icon: 'error',
+              title: 'Load Error',
+              text: 'Error loading job details.',
+              confirmButtonColor: '#28a745'
+            });
+          }
+        });
+      });
+    </script>
+ 
+  </body>
+</html>
+ 

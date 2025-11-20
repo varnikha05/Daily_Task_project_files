@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Manage Recruiters - JobBoard Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/custom-bs.css">
+    <link rel="stylesheet" href="css/jquery.fancybox.min.css">
+    <link rel="stylesheet" href="css/bootstrap-select.min.css">
+    <link rel="stylesheet" href="fonts/icomoon/style.css">
+    <link rel="stylesheet" href="fonts/line-icons/style.css">
+    <link rel="stylesheet" href="css/owl.carousel.min.css">
+    <link rel="stylesheet" href="css/animate.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="plugin/DataTables/datatables.min.css">
+    <style>
+        .admin-header {
+        	 background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem 0; margin-bottom: 2rem;
+        	  }
+        .page-title { 
+        	font-size: 2rem; font-weight: 700; margin: 0; 
+        	}
+        .breadcrumb {
+        
+       		 background: transparent; padding: 0; margin: 0.5rem 0 0 0;
+       		  }
+        .breadcrumb-item a {
+        	 color: rgba(255,255,255,0.8);
+        	  }
+        .breadcrumb-item.active { 	
+        	color: white; 
+        	}
+        .action-buttons { 
+        	margin-bottom: 2rem; 
+        	}
+        .data-table-wrapper { 
+        	background: white; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); padding: 1.5rem;
+        	 }
+        .table th { 	
+        	background: #f8f9fa; border-top: none; font-weight: 600; color: #495057;
+        	 }
+        .btn-action {
+        	 padding: 0.25rem 0.5rem; margin: 0 0.1rem; font-size: 0.8rem; 
+        	 }
+        .status-badge {
+        	 padding: 0.25rem 0.75rem; border-radius: 15px; font-size: 0.8rem; font-weight: 500; 
+        	 }
+        .status-active { 
+        	background: #d4edda; color: #155724; 
+        	
+        	}
+        .status-inactive { 
+        	background: #f8d7da; color: #721c24; 
+        }
+        .modal-header { 
+        	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-bottom: none; 
+        	}
+        .modal-header .close {
+        	 color: white; opacity: 0.8; 
+        	 }
+        .form-group label { 
+        	font-weight: 600; color: #495057;
+        	 }
+        .stats-cards { 
+        	margin-bottom: 2rem;
+        	 }
+        .stat-card { 
+        	background: white; border-radius: 10px; padding: 1.5rem; box-shadow: 0 5px 15px rgba(0,0,0,0.1); text-align: center;
+}
+        .stat-number {
+        	 font-size: 2rem; font-weight: bold; margin-bottom: 0.5rem; display: block;
+         }
+        .stat-label { 
+        							color: #6c757d; font-size: 0.9rem; 
+        							}
+    </style>
+</head>
+<body id="top">
+
+<script>
+  document.documentElement.style.visibility = 'hidden';
+
+  (function () {
+    fetch('SessionCheckServlet')
+      .then(res => res.json())
+      .then(data => {
+        if (!data.loggedIn || data.role !== 'admin') {
+          window.location.replace('admin-login.html');
+        } else {
+          document.documentElement.style.visibility = 'visible';
+        }
+      })
+      .catch(() => window.location.replace('admin-login.html'));
+  })();
+</script>
+
+<div class="site-wrap">
+    <!-- ...existing code for mobile menu and header... -->
+    <header class="site-navbar mt-3">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="site-logo col-6">
+                    <a href="admin_home.html">JobBoard Admin</a>
+                </div>
+             
+                <div class="right-cta-menu text-right d-flex align-items-center col-6">
+                    <div class="ml-auto">
+                        <div class="dropdown d-none d-lg-inline-block ml-3">
+                            <button class="btn btn-outline-primary border-width-2 dropdown-toggle" type="button" id="adminMenu" data-toggle="dropdown">
+                                <i class="icon-user mr-1"></i><span id="adminName">Admin</span>
+                            </button>
+                            <div class="dropdown-menu dropdown-menu-right">
+                                <a class="dropdown-item" href="admin_profile.html"><i class="icon-user mr-2"></i>Profile</a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="icon-log-out mr-2"></i>Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#" class="site-menu-toggle js-menu-toggle d-inline-block d-xl-none mt-lg-2 ml-3">
+                        <span class="icon-menu h3 m-0 p-0 mt-2"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="admin-header">
+        <div class="container">
+            <h1 class="page-title">Manage Recruiters</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="admin_home.html">Dashboard</a></li>
+                    <li class="breadcrumb-item active">Manage Recruiters</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <div class="site-section">
+        <div class="container">
+            <!-- Statistics Cards -->
+            <div class="stats-cards">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="stat-card">
+                            <span class="stat-number text-primary" id="totalRecruiters">0</span>
+                            <div class="stat-label">Total Recruiters</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="stat-card">
+                            <span class="stat-number text-success" id="activeRecruiters">0</span>
+                            <div class="stat-label">Active Recruiters</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="stat-card">
+                            <span class="stat-number text-warning" id="pendingRecruiters">0</span>
+                            <div class="stat-label">Pending Approval</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="stat-card">
+                            <span class="stat-number text-info" id="newRecruiters">0</span>
+                            <div class="stat-label">This Month</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <div class="row">
+                    <div class="col-md-6">
+                        <button class="btn btn-primary" data-toggle="modal" data-target="#addRecruiterModal">
+                            <i class="icon-plus mr-2"></i>Add New Recruiter
+                        </button>
+                        <button class="btn btn-success ml-2" onclick="exportRecruiters()">
+                            <i class="icon-download mr-2"></i>Export CSV
+                        </button>
+                    </div>
+                    <div class="col-md-6 text-right">
+                        <button class="btn btn-outline-secondary" onclick="refreshTable()">
+                            <i class="icon-refresh mr-2"></i>Refresh
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Recruiters Table -->
+            <div class="data-table-wrapper">
+                <table id="recruitersTable" class="table table-striped table-bordered">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Company</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Status</th>
+                            <th>Registered</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Data will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- ...existing code for footer... -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-12">
+                    <p class="copyright">
+                        <small>&copy; JobBoard Admin 2024. All Rights Reserved.</small>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</div>
+<!-- Add Recruiter Modal -->
+<div class="modal fade" id="addRecruiterModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add New Recruiter</h5>
+                <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+            <form id="addRecruiterForm">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Company Name *</label>
+                                <input type="text" class="form-control" name="companyName" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Recruiter Name *</label>
+                                <input type="text" class="form-control" name="recruiterName" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Email *</label>
+                                <input type="email" class="form-control" name="email" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" class="form-control" name="phone">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select class="form-control" name="status">
+                            <option value="1">Active</option>
+                            <option value="0">Inactive</option>
+                            <option value="2">Pending</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Recruiter</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- Edit Recruiter Modal -->
+<div class="modal fade" id="editRecruiterModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Recruiter</h5>
+                <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+            <form id="editRecruiterForm">
+                <input type="hidden" name="recruiterId" id="editRecruiterId">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Company Name *</label>
+                                <input type="text" class="form-control" name="companyName" id="editCompanyName" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Recruiter Name *</label>
+                                <input type="text" class="form-control" name="recruiterName" id="editRecruiterName" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Email *</label>
+                                <input type="email" class="form-control" name="email" id="editEmail" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" class="form-control" name="phone" id="editPhone">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select class="form-control" name="status" id="editStatus">
+                            <option value="1">Active</option>
+                            <option value="0">Inactive</option>
+                            <option value="2">Pending</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Update Recruiter</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- View Recruiter Modal -->
+<div class="modal fade" id="viewRecruiterModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Recruiter Details</h5>
+                <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+            <div class="modal-body">
+                <div id="recruiterDetails"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Messages Container -->
+<div id="messageContainer"></div>
+<!-- Scripts -->
+<script src="js/jquery.min.js"></script>
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="plugin/DataTables/datatables.min.js"></script>
+<script src="js/custom.js"></script>
+<script>
+let recruitersTable;
+$(document).ready(function() {
+    recruitersTable = $('#recruitersTable').DataTable({
+        ajax: {
+            url: '/JOB_APPLICATION_SYSTEM/ManageRecruitersServlet',
+            type: 'GET',
+            credentials: 'include'
+        },
+        columns: [
+            { data: 'recruiterId' },
+            { data: 'companyName' },
+            { data: 'recruiterName' },
+            { data: 'email' },
+            { data: 'phone' },
+            { 
+                data: 'status',
+                render: function(data) {
+                    if (data == 1) return '<span class="status-badge status-active">Active</span>';
+                    if (data == 2) return '<span class="status-badge status-warning">Pending</span>';
+                    return '<span class="status-badge status-inactive">Inactive</span>';
+                }
+            },
+            { 
+                data: 'createdDate',
+                render: function(data) {
+                    return data ? new Date(data).toLocaleDateString() : 'N/A';
+                }
+            },
+            {
+                data: null,
+                render: function(data, type, row) {
+                    return `
+                        <button class="btn btn-info btn-action" onclick="viewRecruiter(${row.recruiterId})"><i class="icon-eye"></i></button>
+                        <button class="btn btn-warning btn-action" onclick="editRecruiter(${row.recruiterId})"><i class="icon-edit"></i></button>
+                        <button class="btn btn-danger btn-action" onclick="deleteRecruiter(${row.recruiterId})"><i class="icon-trash"></i></button>
+                    `;
+                }
+            }
+        ],
+        responsive: true,
+        order: [[0, 'desc']],
+        pageLength: 25,
+        language: {
+            search: "Search Recruiters:",
+            lengthMenu: "Show _MENU_ recruiters per page",
+            info: "Showing _START_ to _END_ of _TOTAL_ recruiters"
+        }
+    });
+    loadStatistics();
+});
+function loadStatistics() {
+    fetch('/JOB_APPLICATION_SYSTEM/RecruiterStatsServlet', { credentials: 'include' })
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('totalRecruiters').textContent = data.totalRecruiters || 0;
+            document.getElementById('activeRecruiters').textContent = data.activeRecruiters || 0;
+            document.getElementById('pendingRecruiters').textContent = data.pendingRecruiters || 0;
+            document.getElementById('newRecruiters').textContent = data.newRecruitersThisMonth || 0;
+        })
+        .catch(error => console.error('Error loading statistics:', error));
+}
+$('#addRecruiterForm').on('submit', function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    formData.append('action', 'add');
+    fetch('/JOB_APPLICATION_SYSTEM/ManageRecruitersServlet', {
+        method: 'POST',
+        body: formData,
+        credentials: 'include'
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showMessage('Recruiter added successfully!', 'success');
+            $('#addRecruiterModal').modal('hide');
+            recruitersTable.ajax.reload();
+            loadStatistics();
+            this.reset();
+        } else {
+            showMessage(data.message || 'Failed to add recruiter', 'danger');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showMessage('Error adding recruiter', 'danger');
+    });
+});
+$('#editRecruiterForm').on('submit', function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    formData.append('action', 'edit');
+    fetch('/JOB_APPLICATION_SYSTEM/ManageRecruitersServlet', {
+        method: 'POST',
+        body: formData,
+        credentials: 'include'
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showMessage('Recruiter updated successfully!', 'success');
+            $('#editRecruiterModal').modal('hide');
+            recruitersTable.ajax.reload();
+            loadStatistics();
+        } else {
+            showMessage(data.message || 'Failed to update recruiter', 'danger');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showMessage('Error updating recruiter', 'danger');
+    });
+});
+function viewRecruiter(recruiterId) {
+    fetch(`/JOB_APPLICATION_SYSTEM/ManageRecruitersServlet?action=view&recruiterId=${recruiterId}`, { credentials: 'include' })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            const r = data.recruiter;
+            document.getElementById('recruiterDetails').innerHTML = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Company Information</h6>
+                        <table class="table table-borderless">
+                            <tr><td><strong>ID:</strong></td><td>${r.recruiterId}</td></tr>
+                            <tr><td><strong>Company:</strong></td><td>${r.companyName}</td></tr>
+                            <tr><td><strong>Name:</strong></td><td>${r.recruiterName}</td></tr>
+                            <tr><td><strong>Email:</strong></td><td>${r.email}</td></tr>
+                            <tr><td><strong>Phone:</strong></td><td>${r.phone || 'N/A'}</td></tr>
+                        </table>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Account Information</h6>
+                        <table class="table table-borderless">
+                            <tr><td><strong>Status:</strong></td><td>
+                                ${r.status == 1 ? '<span class="status-badge status-active">Active</span>' : 
+                                  r.status == 2 ? '<span class="status-badge status-warning">Pending</span>' :
+                                  '<span class="status-badge status-inactive">Inactive</span>'}
+                            </td></tr>
+                            <tr><td><strong>Registered:</strong></td><td>${new Date(r.createdDate).toLocaleDateString()}</td></tr>
+                        </table>
+                    </div>
+                </div>
+            `;
+            $('#viewRecruiterModal').modal('show');
+        } else {
+            showMessage('Failed to load recruiter details', 'danger');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showMessage('Error loading recruiter details', 'danger');
+    });
+}
+function editRecruiter(recruiterId) {
+    fetch(`/JOB_APPLICATION_SYSTEM/ManageRecruitersServlet?action=view&recruiterId=${recruiterId}`, { credentials: 'include' })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            const r = data.recruiter;
+            document.getElementById('editRecruiterId').value = r.recruiterId;
+            document.getElementById('editCompanyName').value = r.companyName;
+            document.getElementById('editRecruiterName').value = r.recruiterName;
+            document.getElementById('editEmail').value = r.email;
+            document.getElementById('editPhone').value = r.phone || '';
+            document.getElementById('editStatus').value = r.status;
+            $('#editRecruiterModal').modal('show');
+        } else {
+            showMessage('Failed to load recruiter data', 'danger');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showMessage('Error loading recruiter data', 'danger');
+    });
+}
+function deleteRecruiter(recruiterId) {
+    if (confirm('Are you sure you want to delete this recruiter? This action cannot be undone.')) {
+        const formData = new FormData();
+        formData.append('action', 'delete');
+        formData.append('recruiterId', recruiterId);
+        fetch('/JOB_APPLICATION_SYSTEM/ManageRecruitersServlet', {
+            method: 'POST',
+            body: formData,
+            credentials: 'include'
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showMessage('Recruiter deleted successfully!', 'success');
+                recruitersTable.ajax.reload();
+                loadStatistics();
+            } else {
+                showMessage(data.message || 'Failed to delete recruiter', 'danger');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showMessage('Error deleting recruiter', 'danger');
+        });
+    }
+}
+function exportRecruiters() {
+    window.location.href = '/JOB_APPLICATION_SYSTEM/ExcelExportServlet?type=recruiters';
+    showMessage('Export started...', 'info');
+}
+function refreshTable() {
+    recruitersTable.ajax.reload();
+    loadStatistics();
+    showMessage('Table refreshed', 'success');
+}
+function logout() {
+    if (confirm('Are you sure you want to logout?')) {
+        fetch('/JOB_APPLICATION_SYSTEM/LogoutServlet', { method: 'POST', credentials: 'include' })
+        .then(() => { window.location.href = 'login.html'; });
+    }
+}
+function showMessage(message, type) {
+    const container = document.getElementById('messageContainer');
+    const alertClass = type === 'danger' ? 'alert-danger' : 
+                      type === 'success' ? 'alert-success' :
+                      type === 'warning' ? 'alert-warning' : 'alert-info';
+    container.innerHTML = `
+        <div class="alert ${alertClass} alert-dismissible fade show position-fixed" 
+             style="top: 20px; right: 20px; z-index: 1050; min-width: 300px;">
+            ${message}
+            <button type="button" class="close" data-dismiss="alert">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    `;
+    setTimeout(() => $('.alert').fadeOut(), 5000);
+}
+</script>
+</body>
+</html>

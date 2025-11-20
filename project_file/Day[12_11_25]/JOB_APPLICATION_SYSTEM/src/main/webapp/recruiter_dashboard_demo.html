@@ -1,0 +1,974 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruiter Dashboard | JobBoard</title>
+    
+    <!-- Admin Style CSS -->
+    <link rel="stylesheet" href="css/custom-bs.css">
+    <link rel="stylesheet" href="css/jquery.fancybox.min.css">
+    <link rel="stylesheet" href="css/bootstrap-select.min.css">
+    <link rel="stylesheet" href="fonts/icomoon/style.css">
+    <link rel="stylesheet" href="fonts/line-icons/style.css">
+    <link rel="stylesheet" href="css/owl.carousel.min.css">
+    <link rel="stylesheet" href="css/animate.min.css">
+    <link rel="stylesheet" href="css/quill.snow.css">
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap5.min.css">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js for Statistics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+     
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+   
+        .site-wrap {
+            position: relative;
+        }
+        
+ 
+        .dashboard-content {
+            background: white;
+            padding: 3rem 0;
+        }
+        
+
+        .site-navbar .container-fluid {
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        .site-navbar-inner {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            padding: 0 2.5rem;
+        }
+
+        .recruiter-menu-list {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-left: 2rem;
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .recruiter-nav-link {
+            padding: 0.6rem 0 !important;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 600;
+            letter-spacing: 0.03rem;
+            transition: color 0.2s ease;
+            text-decoration: none;
+        }
+
+        .recruiter-nav-link:hover,
+        .recruiter-nav-link:focus {
+            color: #89ba16;
+            text-decoration: none;
+        }
+
+        .recruiter-profile-toggle {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.65rem 1.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 999px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .recruiter-profile-toggle:hover,
+        .recruiter-profile-toggle:focus {
+            color: #fff;
+            border-color: #89ba16;
+            background-color: rgba(137, 186, 22, 0.15);
+        }
+
+        .recruiter-profile-dropdown {
+            position: relative;
+        }
+
+        .recruiter-profile-dropdown .dropdown-menu {
+            min-width: 220px;
+            font-weight: 500;
+        }
+
+        .recruiter-profile-dropdown .dropdown-item:hover {
+            color: #89ba16;
+        }
+
+        @media (max-width: 1199.98px) {
+            .site-navbar-inner {
+                padding: 0 1.5rem;
+            }
+        }
+
+        .nav-pills .nav-link i {
+            width: 18px;
+            margin-right: 12px;
+            font-size: 0.9rem;
+        }
+
+  
+        .stats-card {
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            background: white;
+        }
+
+        .stats-card:hover {
+            border-color: #89ba16;
+            box-shadow: 0 4px 8px rgba(137, 186, 22, 0.1);
+        }
+
+        .stats-card .card-body {
+            padding: 1.5rem;
+        }
+
+        .stats-card h3 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #89ba16;
+            margin: 0;
+        }
+
+        .stats-card p {
+            font-size: 0.9rem;
+            color: #666;
+            margin: 0;
+            font-weight: 400;
+        }
+
+        .stats-card i {
+            color: #89ba16;
+            opacity: 0.7;
+        }
+
+   
+        .stat-card {
+            background: linear-gradient(135deg, #89ba16 0%, #6fa013 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(137, 186, 22, 0.3);
+        }
+
+        .stat-card:hover::before {
+            top: -25%;
+            right: -25%;
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .stat-card h3 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        .stat-card p {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        /* Simple Content Cards */
+        .card {
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            box-shadow: none;
+            background: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header {
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+            padding: 1rem 1.5rem;
+            border-radius: 7px 7px 0 0;
+        }
+
+        .card-header h5 {
+            margin: 0;
+            font-weight: 500;
+            color: #333;
+            font-size: 1rem;
+        }
+
+    
+        .form-control, .form-select {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 12px 15px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #89ba16;
+            box-shadow: 0 0 0 0.2rem rgba(137, 186, 22, 0.25);
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control, .form-select {
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            padding: 0.75rem;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #89ba16;
+            box-shadow: 0 0 0 0.2rem rgba(137, 186, 22, 0.15);
+        }
+
+    
+        .btn {
+            border-radius: 5px;
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+        }
+
+        .btn-success {
+            background-color: #89ba16;
+            border-color: #89ba16;
+        }
+
+        .btn-success:hover {
+            background-color: #7aa314;
+            border-color: #7aa314;
+        }
+
+       
+        .table thead th {
+            background-color: #f8f9fa;
+            color: #333;
+            font-weight: 500;
+            border-bottom: 2px solid #e9ecef;
+            padding: 0.75rem;
+        }
+
+        .table tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .table td {
+            vertical-align: middle;
+            padding: 0.75rem;
+            border-top: 1px solid #e9ecef;
+        }
+
+   
+        .badge {
+            font-size: 0.8rem;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .badge-success { background: linear-gradient(135deg, #28a745 0%, #20c997 100%); }
+        .badge-warning { background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%); }
+        .badge-danger { background: linear-gradient(135deg, #dc3545 0%, #e83e8c 100%); }
+        .badge-info { background: linear-gradient(135deg, #17a2b8 0%, #6f42c1 100%); }
+
+       
+        .action-btn {
+            border-radius: 8px;
+            padding: 8px 12px;
+            margin: 2px;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        }
+
+     
+        .tab-pane {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+  
+        @media (max-width: 768px) {
+            .stat-card {
+                margin-bottom: 15px;
+                padding: 20px;
+            }
+            
+            .stat-card h3 {
+                font-size: 2rem;
+            }
+
+            .table-responsive {
+                font-size: 0.9rem;
+            }
+        }
+
+     
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+      
+        .dashboard-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+      
+        .dashboard-content .container-fluid {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+       
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #89ba16 0%, #6fa013 100%);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #6fa013 0%, #89ba16 100%);
+        }
+    </style>
+</head>
+<body id="top">
+
+  <div id="overlayer"></div>
+  <div class="loader">
+    <div class="spinner-border text-primary" role="status">
+      <span class="sr-only">Loading...</span>
+    </div>
+  </div>
+    
+<div class="site-wrap">
+
+    <div class="site-mobile-menu site-navbar-target">
+      <div class="site-mobile-menu-header">
+        <div class="site-mobile-menu-close mt-3">
+          <span class="icon-close2 js-menu-toggle"></span>
+        </div>
+      </div>
+      <div class="site-mobile-menu-body"></div>
+    </div> <!-- .site-mobile-menu -->
+    
+        <!-- NAVBAR -->
+        <header class="site-navbar mt-2">
+            <div class="container-fluid">
+                <div class="site-navbar-inner">
+                    <div class="site-logo"><a href="index.html">JobBoard</a></div>
+
+                                <nav class="site-navigation flex-grow-1">
+                                    <ul class="site-menu recruiter-menu-list js-clone-nav mb-0 d-none d-xl-flex">
+                            <li><a href="index.html" class="recruiter-nav-link">Home</a></li>
+                            <li><a href="#" class="recruiter-nav-link" onclick="showPostJobForm()">Post a Job</a></li>
+                            <li><a href="#" class="recruiter-nav-link" onclick="showApplications()">View Applications</a></li>
+                                        <li><a href="job-listings.html" class="recruiter-nav-link">View Job</a></li>
+                                        <li class="d-xl-none"><a href="#" onclick="showHelp()">Help &amp; Support</a></li>
+                                        <li class="d-xl-none"><a href="#" onclick="confirmLogout()">Logout</a></li>
+                        </ul>
+                    </nav>
+
+                    <div class="d-flex align-items-center ms-auto gap-3">
+                        <div class="dropdown recruiter-profile-dropdown">
+                            <a class="recruiter-profile-toggle dropdown-toggle" href="#" role="button" id="recruiterDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                <span class="icon-user me-2"></span>Recruiter
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="recruiterDropdown">
+                                <li><a class="dropdown-item" href="#" onclick="showHelp()">Help &amp; Support</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" href="#" onclick="confirmLogout()">Logout</a></li>
+                            </ul>
+                        </div>
+                        <a href="#" class="site-menu-toggle js-menu-toggle d-inline-block d-xl-none ms-3"><span class="icon-menu h3 m-0 p-0"></span></a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+   
+    <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-7">
+            <h1 class="text-white font-weight-bold">Recruiter Dashboard</h1>
+            <div class="custom-breadcrumbs">
+              <a href="#">Home</a> <span class="mx-2 slash">/</span>
+              <a href="#">Recruiter</a> <span class="mx-2 slash">/</span>
+              <span class="text-white"><strong>Dashboard</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div style="display:none;"> 
+                        
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="navbarDropdown" 
+                           role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-user-circle me-2 fa-lg"></i>
+                            <span class="me-1">Recruiter</span>
+                        </a>
+                        
+                            <li>
+                                <a class="dropdown-item py-2" href="#" onclick="demoFunction('Help')">
+                                    <i class="fas fa-question-circle me-3 text-warning"></i>Help & Support
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item py-2 text-danger" href="#" onclick="demoLogout()">
+                                    <i class="fas fa-sign-out-alt me-3"></i>
+                                    <strong>Logout</strong>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    </div>
+
+    <!-- Dashboard Content -->
+    <section class="site-section dashboard-content">
+      <div class="container-fluid">
+        <!-- Main Content Area - Full Width -->
+        <div class="row">
+            <div class="col-12">
+                <!-- Dashboard Content -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h2 class="dashboard-title">Recruiter Dashboard</h2>
+                                <p class="text-muted">Manage your job postings and track applications</p>
+                            </div>
+                        </div>
+
+                        <!-- Statistics Cards -->
+                        <div class="row mb-4">
+                            <div class="col-lg-3 col-md-6 mb-3">
+                                <div class="card stats-card">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-briefcase fa-2x mb-2"></i>
+                                        <h3 id="totalJobs" class="mb-1">0</h3>
+                                        <p class="mb-0">Total Jobs Posted</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-3">
+                                <div class="card stats-card">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-users fa-2x mb-2"></i>
+                                        <h3 id="totalApplications" class="mb-1">0</h3>
+                                        <p class="mb-0">Total Applications</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-3">
+                                <div class="card stats-card">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-check-circle fa-2x mb-2"></i>
+                                        <h3 id="activeJobs" class="mb-1">0</h3>
+                                        <p class="mb-0">Active Jobs</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-3">
+                                <div class="card stats-card">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-calendar fa-2x mb-2"></i>
+                                        <h3 id="todayApplications" class="mb-1">0</h3>
+                                        <p class="mb-0">Today's Applications</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Charts Section -->
+                        <div class="row mb-4">
+                            <div class="col-lg-8 mb-3">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">Application Trends</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="applicationTrendsChart" height="100"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 mb-3">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">Job Status Distribution</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="jobStatusChart" height="150"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity -->
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Recent Applications</h5>
+                                <button class="btn btn-outline-primary btn-sm" onclick="refreshRecentApplications()">
+                                    <i class="fas fa-refresh"></i> Refresh
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover" id="recentApplicationsTable">
+                                        <thead>
+                                            <tr>
+                                                <th>Candidate</th>
+                                                <th>Job Title</th>
+                                                <th>Applied Date</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="5" class="text-center text-muted">
+                                                    <i class="fas fa-spinner fa-spin me-2"></i>Loading recent applications...
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                    <p class="text-muted">Loading recent activity...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                <!-- End Dashboard Content -->
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JavaScript -->
+                                        <div class="col-md-6">
+                                            <label for="title" class="form-label">Job Title <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="title" name="title" required>
+                                            <div class="invalid-feedback" id="titleError"></div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="location" class="form-label">Location <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="location" name="location" required>
+                                            <div class="invalid-feedback" id="locationError"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mb-3">
+                                        <div class="col-md-4">
+                                            <label for="experience" class="form-label">Experience Required</label>
+                                            <select class="form-select" id="experience" name="experience">
+                                                <option value="">Select Experience</option>
+                                                <option value="Fresher">Fresher (0 years)</option>
+                                                <option value="1-2 years">1-2 years</option>
+                                                <option value="3-5 years">3-5 years</option>
+                                                <option value="5-8 years">5-8 years</option>
+                                                <option value="8+ years">8+ years</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="salary" class="form-label">Salary Range</label>
+                                            <input type="text" class="form-control" id="salary" name="salary" placeholder="e.g., 3-5 LPA">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="jobType" class="form-label">Job Type</label>
+                                            <select class="form-select" id="jobType" name="jobType">
+                                                <option value="Full-time">Full-time</option>
+                                                <option value="Part-time">Part-time</option>
+                                                <option value="Contract">Contract</option>
+                                                <option value="Internship">Internship</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="skills" class="form-label">Required Skills</label>
+                                        <input type="text" class="form-control" id="skills" name="skills" 
+                                               placeholder="Java, Python, HTML, CSS, JavaScript...">
+                                        <div class="form-text">Separate multiple skills with commas</div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="description" class="form-label">Job Description <span class="text-danger">*</span></label>
+                                        <textarea class="form-control" id="description" name="description" rows="6" required
+                                                  placeholder="Describe the role, responsibilities, and requirements..."></textarea>
+                                        <div class="invalid-feedback" id="descriptionError"></div>
+                                    </div>
+
+                                    <div class="row mb-4">
+                                        <div class="col-md-6">
+                                            <label for="closing_date" class="form-label">Application Deadline</label>
+                                            <input type="date" class="form-control" id="closing_date" name="closing_date">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="category" class="form-label">Job Category</label>
+                                            <select class="form-select" id="category" name="category">
+                                                <option value="IT/Software">IT/Software</option>
+                                                <option value="Marketing">Marketing</option>
+                                                <option value="Finance">Finance</option>
+                                                <option value="HR">Human Resources</option>
+                                                <option value="Sales">Sales</option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex gap-2">
+                                        <button type="submit" class="btn btn-success btn-lg">
+                                            <i class="fas fa-plus me-2"></i> Post Job
+                                        </button>
+                                        <button type="button" class="btn btn-outline-secondary btn-lg" onclick="resetForm()">
+                                            <i class="fas fa-undo me-2"></i> Reset
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- My Jobs Tab -->
+                    <div class="tab-pane fade" id="my-jobs">
+                        <div class="row mb-4">
+                            <div class="col-md-8">
+                                <h2 class="dashboard-title">My Posted Jobs</h2>
+                                <p class="text-muted">Manage and track your job postings</p>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <select class="form-select" id="jobFilter">
+                                    <option value="">All Jobs</option>
+                                    <option value="Active">Active Jobs</option>
+                                    <option value="Closed">Closed Jobs</option>
+                                    <option value="Draft">Draft Jobs</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="card shadow">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0"><i class="fas fa-briefcase me-2"></i>Job Listings</h5>
+                                <button class="btn btn-primary btn-sm" onclick="refreshJobsTable()">
+                                    <i class="fas fa-refresh me-1"></i> Refresh
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover" id="jobsTable">
+                                        <thead class="table-dark">
+                                            <tr>
+                                                <th>Job Title</th>
+                                                <th>Location</th>
+                                                <th>Applications</th>
+                                                <th>Posted Date</th>
+                                                <th>Deadline</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="7" class="text-center text-muted py-4">
+                                                    <i class="fas fa-spinner fa-spin me-2"></i>Loading your posted jobs...
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Applications Tab -->
+                    <div class="tab-pane fade" id="applications">
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <h2 class="dashboard-title">Job Applications</h2>
+                                <p class="text-muted">Review and manage candidate applications</p>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <select class="form-select" id="applicationFilter">
+                                            <option value="">All Applications</option>
+                                            <option value="Pending">Pending Review</option>
+                                            <option value="Reviewed">Reviewed</option>
+                                            <option value="Shortlisted">Shortlisted</option>
+                                            <option value="Selected">Selected</option>
+                                            <option value="Rejected">Rejected</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-6">
+                                        <select class="form-select" id="dateFilter">
+                                            <option value="">All Time</option>
+                                            <option value="today">Today</option>
+                                            <option value="week">This Week</option>
+                                            <option value="month">This Month</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card shadow">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0"><i class="fas fa-file-alt me-2"></i>Applications Overview</h5>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-outline-success btn-sm" onclick="exportApplications()">
+                                        <i class="fas fa-download me-1"></i> Export
+                                    </button>
+                                    <button class="btn btn-primary btn-sm" onclick="refreshApplicationsTable()">
+                                        <i class="fas fa-refresh me-1"></i> Refresh
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover" id="applicationsTable">
+                                        <thead class="table-dark">
+                                            <tr>
+                                                <th>Applicant</th>
+                                                <th>Job Title</th>
+                                                <th>Applied Date</th>
+                                                <th>Experience</th>
+                                                <th>Status</th>
+                                                <th>Resume</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="7" class="text-center text-muted py-4">
+                                                    <i class="fas fa-spinner fa-spin me-2"></i>Loading applications...
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analytics Tab -->
+                    <div class="tab-pane fade" id="analytics">
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h2 class="dashboard-title">Analytics & Reports</h2>
+                                <p class="text-muted">Detailed insights into your recruitment activities</p>
+                            </div>
+                        </div>
+
+                        <!-- Key Metrics -->
+                        <div class="row mb-4">
+                            <div class="col-lg-3 col-md-6 mb-3">
+                                <div class="card stats-card stats-primary">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-chart-line fa-2x mb-3"></i>
+                                        <h3 id="avgApplications">0</h3>
+                                        <p class="mb-0">Avg Applications/Job</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-3">
+                                <div class="card stats-card stats-success">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-percentage fa-2x mb-3"></i>
+                                        <h3 id="selectionRate">0%</h3>
+                                        <p class="mb-0">Selection Rate</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-3">
+                                <div class="card stats-card stats-info">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-clock fa-2x mb-3"></i>
+                                        <h3 id="avgTimeToHire">0</h3>
+                                        <p class="mb-0">Days to Hire</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-3">
+                                <div class="card stats-card stats-warning">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-star fa-2x mb-3"></i>
+                                        <h3 id="topSkill">N/A</h3>
+                                        <p class="mb-0">Most Demanded Skill</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Charts -->
+                        <div class="row">
+                            <div class="col-lg-6 mb-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">Monthly Hiring Trends</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="monthlyHiringChart" height="150"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 mb-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">Application Sources</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="applicationSourceChart" height="150"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JavaScript -->
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery.sticky.js"></script>
+    <script src="js/main.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.bootstrap5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.print.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/recruiter-dashboard.js"></script>
+    
+    <script>
+        // Initialize dashboard on page load
+        $(document).ready(function() {
+            console.log('Recruiter Dashboard loaded successfully');
+            
+            // Set up notification system
+            if (!window.showNotification) {
+                window.showNotification = function(message, type = 'info') {
+                    console.log(`${type.toUpperCase()}: ${message}`);
+                };
+            }
+            
+            // Handle responsive navigation
+            $(window).on('resize', function() {
+                // Dashboard responsive behavior can be added here
+            }).trigger('resize');
+        });
+    </script>
+    
+    <!-- SCRIPTS from JobBoard Theme -->
+    <script src="js/isotope.pkgd.min.js"></script>
+    <script src="js/stickyfill.min.js"></script>
+    <script src="js/jquery.fancybox.min.js"></script>
+    <script src="js/jquery.easing.1.3.js"></script>
+    <script src="js/jquery.waypoints.min.js"></script>
+    <script src="js/jquery.animateNumber.min.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/bootstrap-select.min.js"></script>
+    <script src="js/custom.js"></script>
+
+  </div> <!-- .site-wrap -->
+
+</body>
+</html>

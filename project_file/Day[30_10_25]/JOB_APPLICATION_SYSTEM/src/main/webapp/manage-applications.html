@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Applications - Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap CSS -->
+    <link href="assets/css/app.css" rel="stylesheet">
+    <link href="assets/css/tailwind-lite.css" rel="stylesheet">
+    <link href="css/dataTables.bootstrap4.min.css" rel="stylesheet">
+    <link href="css/admin-dashboard.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- DataTables -->
+    <link rel="stylesheet" href="plugin/DataTables/datatables.min.css">
+    <script src="js/jquery.min.js"></script>
+    <script src="plugin/DataTables/datatables.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Sidebar/Menu -->
+   
+        <div class="collapse navbar-collapse" id="adminSidebar">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item"><a class="nav-link" href="manage-users.html"><i class="fa fa-users"></i> Manage Users</a></li>
+                <li class="nav-item"><a class="nav-link" href="manage-recruiters.html"><i class="fa fa-user-tie"></i> Manage Recruiters</a></li>
+                <li class="nav-item active"><a class="nav-link" href="manage-applications.html"><i class="fa fa-file-alt"></i> Manage Applications</a></li>
+                <li class="nav-item"><a class="nav-link" href="manage-admins.html"><i class="fa fa-user-shield"></i> Manage Admins</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- Statistics Section -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-white bg-success mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fa fa-file-alt"></i> Total Applications</h5>
+                        <p class="card-text" id="totalApplications">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-info mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fa fa-check-circle"></i> Approved</h5>
+                        <p class="card-text" id="approvedApplications">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-warning mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fa fa-hourglass-half"></i> Pending</h5>
+                        <p class="card-text" id="pendingApplications">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-danger mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fa fa-times-circle"></i> Rejected</h5>
+                        <p class="card-text" id="rejectedApplications">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Applications Table -->
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">Applications</h4>
+                <div>
+                    <button class="btn btn-primary" data-toggle="modal" data-target="#addApplicationModal"><i class="fa fa-plus"></i> Add Application</button>
+                    <button class="btn btn-success" id="exportExcelBtn"><i class="fa fa-file-excel"></i> Export to Excel</button>
+                </div>
+            </div>
+            <div class="card-body">
+                <table id="applicationsTable" class="table table-striped table-bordered" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>Application ID</th>
+                            <th>User Name</th>
+                            <th>Job Title</th>
+                            <th>Status</th>
+                            <th>Date Applied</th>
+                            <th>Resume</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Data will be loaded via AJAX -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Application Modal -->
+    <div class="modal fade" id="addApplicationModal" tabindex="-1" role="dialog" aria-labelledby="addApplicationModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <form id="addApplicationForm" enctype="multipart/form-data">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addApplicationModalLabel">Add Application</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="addUserName">User Name</label>
+                            <input type="text" class="form-control" id="addUserName" name="userName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="addJobTitle">Job Title</label>
+                            <input type="text" class="form-control" id="addJobTitle" name="jobTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="addStatus">Status</label>
+                            <select class="form-control" id="addStatus" name="status" required>
+                                <option value="Pending">Pending</option>
+                                <option value="Approved">Approved</option>
+                                <option value="Rejected">Rejected</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="addDateApplied">Date Applied</label>
+                            <input type="date" class="form-control" id="addDateApplied" name="dateApplied" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="addResume">Resume</label>
+                            <input type="file" class="form-control" id="addResume" name="resume">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary">Add Application</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Application Modal -->
+    <div class="modal fade" id="editApplicationModal" tabindex="-1" role="dialog" aria-labelledby="editApplicationModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <form id="editApplicationForm" enctype="multipart/form-data">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="editApplicationModalLabel">Edit Application</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="editApplicationId" name="applicationId">
+                        <div class="form-group">
+                            <label for="editUserName">User Name</label>
+                            <input type="text" class="form-control" id="editUserName" name="userName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editJobTitle">Job Title</label>
+                            <input type="text" class="form-control" id="editJobTitle" name="jobTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editStatus">Status</label>
+                            <select class="form-control" id="editStatus" name="status" required>
+                                <option value="Pending">Pending</option>
+                                <option value="Approved">Approved</option>
+                                <option value="Rejected">Rejected</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="editDateApplied">Date Applied</label>
+                            <input type="date" class="form-control" id="editDateApplied" name="dateApplied" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editResume">Resume</label>
+                            <input type="file" class="form-control" id="editResume" name="resume">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Application Modal -->
+    <div class="modal fade" id="viewApplicationModal" tabindex="-1" role="dialog" aria-labelledby="viewApplicationModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="viewApplicationModalLabel">Application Details</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" id="viewApplicationBody">
+                    <!-- Details will be loaded via JS -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Application Modal -->
+    <div class="modal fade" id="deleteApplicationModal" tabindex="-1" role="dialog" aria-labelledby="deleteApplicationModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <form id="deleteApplicationForm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="deleteApplicationModalLabel">Delete Application</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="deleteApplicationId" name="applicationId">
+                        <p>Are you sure you want to delete this application?</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JS for DataTables and CRUD operations -->
+    <script>
+        $(document).ready(function() {
+            // Initialize DataTable
+            var table = $('#applicationsTable').DataTable({
+                "ajax": {
+                    "url": "ManageApplicationsServlet",
+                    "type": "GET",
+                    "dataSrc": ""
+                },
+                "columns": [
+                    { "data": "applicationId" },
+                    { "data": "userName" },
+                    { "data": "jobTitle" },
+                    { "data": "status" },
+                    { "data": "dateApplied" },
+                    { 
+                        "data": "resume",
+                        "render": function(data, type, row) {
+                            if (data) {
+                                return '<a href="uploads/resumes/' + data + '" target="_blank">View Resume</a>';
+                            } else {
+                                return 'N/A';
+                            }
+                        }
+                    },
+                    {
+                        "data": null,
+                        "render": function(data, type, row) {
+                            return `
+                                <button class="btn btn-info btn-sm view-btn" data-id="${row.applicationId}"><i class="fa fa-eye"></i></button>
+                                <button class="btn btn-warning btn-sm edit-btn" data-id="${row.applicationId}"><i class="fa fa-edit"></i></button>
+                                <button class="btn btn-danger btn-sm delete-btn" data-id="${row.applicationId}"><i class="fa fa-trash"></i></button>
+                            `;
+                        }
+                    }
+                ]
+            });
+
+            // Load statistics
+            function loadStatistics() {
+                $.get("ApplicationStatsServlet", function(stats) {
+                    $("#totalApplications").text(stats.total);
+                    $("#approvedApplications").text(stats.approved);
+                    $("#pendingApplications").text(stats.pending);
+                    $("#rejectedApplications").text(stats.rejected);
+                });
+            }
+            loadStatistics();
+
+            // Export to Excel
+            $("#exportExcelBtn").click(function() {
+                window.location.href = "ExcelExportServlet?type=applications";
+            });
+
+            // Add Application
+            $("#addApplicationForm").submit(function(e) {
+                e.preventDefault();
+                var formData = new FormData(this);
+                $.ajax({
+                    url: "ManageApplicationsServlet",
+                    type: "POST",
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function() {
+                        $("#addApplicationModal").modal('hide');
+                        table.ajax.reload();
+                        loadStatistics();
+                        $("#addApplicationForm")[0].reset();
+                    }
+                });
+            });
+
+            // Edit Application - open modal and fill data
+            $('#applicationsTable tbody').on('click', '.edit-btn', function() {
+                var data = table.row($(this).parents('tr')).data();
+                $("#editApplicationId").val(data.applicationId);
+                $("#editUserName").val(data.userName);
+                $("#editJobTitle").val(data.jobTitle);
+                $("#editStatus").val(data.status);
+                $("#editDateApplied").val(data.dateApplied);
+                $("#editApplicationModal").modal('show');
+            });
+
+            // Edit Application - submit changes
+            $("#editApplicationForm").submit(function(e) {
+                e.preventDefault();
+                var formData = new FormData(this);
+                formData.append("_method", "PUT");
+                $.ajax({
+                    url: "ManageApplicationsServlet",
+                    type: "POST",
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function() {
+                        $("#editApplicationModal").modal('hide');
+                        table.ajax.reload();
+                        loadStatistics();
+                    }
+                });
+            });
+
+            // View Application
+            $('#applicationsTable tbody').on('click', '.view-btn', function() {
+                var data = table.row($(this).parents('tr')).data();
+                var html = `
+                    <p><strong>Application ID:</strong> ${data.applicationId}</p>
+                    <p><strong>User Name:</strong> ${data.userName}</p>
+                    <p><strong>Job Title:</strong> ${data.jobTitle}</p>
+                    <p><strong>Status:</strong> ${data.status}</p>
+                    <p><strong>Date Applied:</strong> ${data.dateApplied}</p>
+                    <p><strong>Resume:</strong> ${data.resume ? `<a href="uploads/resumes/${data.resume}" target="_blank">View Resume</a>` : 'N/A'}</p>
+                `;
+                $("#viewApplicationBody").html(html);
+                $("#viewApplicationModal").modal('show');
+            });
+
+            // Delete Application - open modal
+            $('#applicationsTable tbody').on('click', '.delete-btn', function() {
+                var data = table.row($(this).parents('tr')).data();
+                $("#deleteApplicationId").val(data.applicationId);
+                $("#deleteApplicationModal").modal('show');
+            });
+
+            // Delete Application - confirm
+            $("#deleteApplicationForm").submit(function(e) {
+                e.preventDefault();
+                var applicationId = $("#deleteApplicationId").val();
+                $.ajax({
+                    url: "ManageApplicationsServlet",
+                    type: "POST",
+                    data: { applicationId: applicationId, _method: "DELETE" },
+                    success: function() {
+                        $("#deleteApplicationModal").modal('hide');
+                        table.ajax.reload();
+                        loadStatistics();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

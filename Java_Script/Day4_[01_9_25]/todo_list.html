@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To-Do List</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-image: url('5.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+    .completed-task {
+      background-color: #e0f7fa !important;
+    }
+  </style>
+</head>
+<body class="bg-gray-900 bg-opacity-50 min-h-screen flex items-center justify-center">
+  <div class="bg-white shadow-lg rounded-xl p-6 w-full max-w-md">
+    <h1 class="text-2xl font-bold text-center mb-4">To-Do List</h1>
+
+    <!-- Add Button -->
+    <div class="flex gap-2 mb-4">
+      <input id="taskInput" type="text" maxlength="10"
+        class="flex-1 border rounded-lg px-3 py-2 outline-none focus:ring focus:ring-blue-300"
+        placeholder="Enter task (A-Z only)" />
+      <button id="addTaskBtn"
+        class="bg-blue-400 text-white px-4 py-2 rounded-lg hover:bg-blue-500">Add</button>
+    </div>
+
+    <!-- 2-->
+    <div class="flex justify-between mb-4">
+      <button id="completeSelected" class="bg-green-400 text-white px-3 py-1 rounded hover:bg-green-500">Complete Selected</button>
+      <button id="deleteSelected" class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-500">Delete Selected</button>
+    </div>
+
+    <!---->
+    <div class="text-sm text-gray-700 mb-2">
+      Completed: <span id="completedCount">0</span> |
+      Incomplete: <span id="incompleteCount">0</span>
+    </div>
+
+    <!-- List -->
+    <ul id="taskList" class="space-y-2"></ul>
+  </div>
+
+  <script>
+    const taskInput = document.getElementById('taskInput');
+    const addTaskBtn = document.getElementById('addTaskBtn');
+    const taskList = document.getElementById('taskList');
+    const completeSelected = document.getElementById('completeSelected');
+    const deleteSelected = document.getElementById('deleteSelected');
+    const completedCount = document.getElementById('completedCount');
+    const incompleteCount = document.getElementById('incompleteCount');
+
+    let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+
+    function updateTaskList() {
+      taskList.innerHTML = '';
+      let completed = 0;
+      let incomplete = 0;
+
+      tasks.forEach((task, index) => {
+        const li = document.createElement('li');
+        li.className = 'flex items-center p-3 rounded-lg border gap-2';
+        if (task.completed) {
+          li.classList.add('completed-task');
+          completed++;
+        } else {
+          li.classList.add('bg-gray-50');
+          incomplete++;
+        }
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.className = 'form-checkbox h-5 w-5 text-blue-500';
+        checkbox.dataset.index = index;
+
+        const taskInfo = document.createElement('span');
+        taskInfo.textContent = `${task.text} (${task.completed ? 'Completed' : 'Incomplete'})`;
+        taskInfo.className = 'flex-1';
+
+        const editBtn = document.createElement('button');
+        editBtn.textContent = 'Edit';
+        editBtn.className = 'bg-yellow-300 text-white px-2 py-1 rounded hover:bg-yellow-500';
+        editBtn.onclick = () => {
+          const newTask = prompt("Edit task:", task.text);
+          if (newTask!== null ) return;
+         
+          if (!/^[\\w\\s\\p{P}]+$/.test(newTask)) {
+            alert("Only alphabets allowed.");
+            return;
+          }
+          if (newTask.length > 10) {
+            alert("Maximum 10 characters allowed.");
+            return;
+          }
+          if (tasks.some((t, i) => t.text.toLowerCase() === newTask.toLowerCase() && i !== index)) {
+            alert("Duplicate task not allowed.");
+            return;
+          }
+          tasks[index].text = newTask;
+          localStorage.setItem('tasks', JSON.stringify(tasks));
+          updateTaskList();
+        };
+
+        li.append(checkbox, taskInfo, editBtn);
+        taskList.appendChild(li);
+      });
+
+      completedCount.textContent = completed;
+      incompleteCount.textContent = incomplete;
+    }
+
+    addTaskBtn.addEventListener('click', () => {
+      const taskText = taskInput.value.trim();
+      if (!/^[A-Za-z]+$/.test(taskText)) {
+        alert("Only alphabets allowed (A-Z or a-z).");
+        return;
+      }
+      if (taskText.length > 10) {
+        alert("Maximum 10 characters allowed.");
+        return;
+      }
+      if (tasks.some(task => task.text.toLowerCase() === taskText.toLowerCase())) {
+        alert("Duplicate task not allowed.");
+        return;
+      }
+      tasks.push({ text: taskText, completed: false });
+      localStorage.setItem('tasks', JSON.stringify(tasks));
+      updateTaskList();
+      taskInput.value = '';
+    });
+
+    completeSelected.addEventListener('click', () => {
+      document.querySelectorAll('#taskList input[type="checkbox"]:checked').forEach(cb => {
+        const index = cb.dataset.index;
+        tasks[index].completed = true;
+      });
+      localStorage.setItem('tasks', JSON.stringify(tasks));
+      updateTaskList();
+    });
+
+    deleteSelected.addEventListener('click', () => {
+      const remainingTasks = [];
+      tasks.forEach((task, index) => {
+        const checkbox = document.querySelector(`#taskList input[data-index="${index}"]`);
+        if (!checkbox.checked) {
+          remainingTasks.push(task);
+        }
+      });
+      tasks = remainingTasks;
+      localStorage.setItem('tasks', JSON.stringify(tasks));
+      updateTaskList();
+    });
+
+    updateTaskList();
+  </script>
+</body>
+</html>

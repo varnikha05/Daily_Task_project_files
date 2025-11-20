@@ -1,0 +1,141 @@
+{
+  "formTitle": "Job Application Form",
+  "fields": [
+    {
+      "title": "Full Name",
+      "id": "fullName",
+      "type": "text",
+      "required": true,
+      "rules": {
+        "maxLength": 50,
+        "pattern": "^[A-Za-z ]+$",
+        "title": "Only alphabets and spaces allowed"
+      }
+    },
+    {
+      "title": "Email Address",
+      "id": "email",
+      "type": "email",
+      "required": true
+    },
+    {
+      "title": "Phone Number",
+      "id": "phone",
+      "type": "tel",
+      "required": true,
+      "rules": {
+        "pattern": "^\\d{10}$",
+        "title": "Enter a valid 10-digit phone number"
+      }
+    },
+    {
+      "title": "Gender",
+      "id": "gender",
+      "type": "dropdown",
+      "required": true,
+      "options": [
+        { "label": "Male", "value": "male" },
+        { "label": "Female", "value": "female" },
+        { "label": "Other", "value": "other" }
+      ]
+    },
+    {
+      "title": "Resume Upload",
+      "id": "resume",
+      "type": "file",
+      "required": false,
+      "rules": {
+        "accept": ".pdf,.doc,.docx",
+        "title": "Upload only PDF, DOC, or DOCX files"
+      }
+    },
+    {
+      "title": "Skills",
+      "id": "skills",
+      "type": "multiselect",
+      "required": true,
+      "options": [
+        { "label": "JavaScript", "value": "javascript" },
+        { "label": "Python", "value": "python" },
+        { "label": "Java", "value": "java" },
+        { "label": "SQL", "value": "sql" },
+        { "label": "React", "value": "react" },
+        { "label": "UI/UX Design", "value": "uiux" }
+      ]
+    },
+    {
+      "title": "Experience Level",
+      "id": "experience",
+      "type": "dropdown",
+      "required": true,
+      "options": [
+        { "label": "Fresher", "value": "fresher" },
+        { "label": "1-3 Years", "value": "1-3" },
+        { "label": "3-5 Years", "value": "3-5" },
+        { "label": "5+ Years", "value": "5+" }
+      ]
+    },
+    {
+      "title": "Preferred Job Locations",
+      "id": "locations",
+      "type": "multiselect",
+      "required": false,
+      "options": [
+        { "label": "Chennai", "value": "chennai" },
+        { "label": "Bangalore", "value": "bangalore" },
+        { "label": "Hyderabad", "value": "hyderabad" },
+        { "label": "Pune", "value": "pune" },
+        { "label": "Remote", "value": "remote" }
+      ]
+    },
+    {
+      "title": "Expected Salary (per annum)",
+      "id": "expectedSalary",
+      "type": "number",
+      "required": false,
+      "rules": {
+        "min": 100000,
+        "max": 5000000,
+        "title": "Enter a valid salary in INR"
+      }
+    },
+    {
+      "title": "Available Joining Date",
+      "id": "joiningDate",
+      "type": "datepicker",
+      "required": false
+    },
+    {
+      "title": "Additional Information",
+      "id": "additionalInfo",
+      "type": "textarea",
+      "required": false,
+      "rules": {
+        "maxLength": 300
+      }
+    }
+  ],
+  "tableColumns": [
+    { "key": "fullName", "label": "Full Name" },
+    { "key": "email", "label": "Email" },
+    { "key": "phone", "label": "Phone" },
+    { "key": "gender", "label": "Gender" },
+    { "key": "skills", "label": "Skills" },
+    { "key": "experience", "label": "Experience" },
+    { "key": "locations", "label": "Preferred Locations" },
+    { "key": "expectedSalary", "label": "Expected Salary" },
+    { "key": "joiningDate", "label": "Joining Date" }
+  ],
+  "chartConfig": {
+    "type": "pie",
+    "dataKey": "experience",
+    "title": "Experience Level Distribution",
+    "options": [
+      { "label": "Fresher", "value": "fresher" },
+      { "label": "1-3 Years", "value": "1-3" },
+      { "label": "3-5 Years", "value": "3-5" },
+      { "label": "5+ Years", "value": "5+" }
+    ]
+  }
+}
+ 

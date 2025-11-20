@@ -1,0 +1,20 @@
+2025-09-25 18:14:59 DEBUG Task_1:16 - This is a DEBUG message.
+2025-09-25 18:14:59 INFO  Task_1:17 - This is an INFO message.
+2025-09-25 18:14:59 WARN  Task_1:18 - This is a WARN message.
+2025-09-25 18:14:59 ERROR Task_1:19 - This is an ERROR message.
+2025-09-25 18:14:59 FATAL Task_1:20 - This is a FATAL message.
+2025-09-25 18:14:59 INFO  Task_1:38 - This is an INFO message.
+2025-09-25 18:27:32 DEBUG Task_1:16 - This is a DEBUG message.
+2025-09-25 18:27:32 INFO  Task_1:17 - This is an INFO message.
+2025-09-25 18:27:32 WARN  Task_1:18 - This is a WARN message.
+2025-09-25 18:27:32 ERROR Task_1:19 - This is an ERROR message.
+2025-09-25 18:27:32 FATAL Task_1:20 - This is a FATAL message.
+2025-09-25 18:27:32 INFO  Task_1:38 - This is an INFO message.
+2025-09-25 18:28:27 DEBUG Task_1:16 - This is a DEBUG message.
+2025-09-25 18:28:27 INFO  Task_1:17 - This is an INFO message.
+2025-09-25 18:28:27 WARN  Task_1:18 - This is a WARN message.
+2025-09-25 18:28:27 ERROR Task_1:19 - This is an ERROR message.
+2025-09-25 18:28:27 FATAL Task_1:20 - This is a FATAL message.
+2025-09-25 18:28:27 INFO  Task_1:38 - This is an INFO message.
+2025-09-25 18:30:56 ERROR Task_1:38 - This is an ERROR message.java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 3
+2025-09-30 10:25:48 ERROR Task_1:42 - This is an ERROR message.java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 3

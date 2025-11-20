@@ -1,0 +1,12 @@
+eclipse.preferences.version=1
+encoding//src/main/java/com/job/DAO/JobApplicationDao.java=UTF-8
+encoding//src/main/java/com/job/DAO/JobDAO.java=UTF-8
+encoding//src/main/java/com/job/db/DBConnection.java=UTF-8
+encoding//src/main/java/com/job/service/JobService.java=UTF-8
+encoding//src/main/java/com/job/servlet/ApplyJobServlet.java=UTF-8
+encoding//src/main/java/com/job/servlet/PostJobServlet.java=UTF-8
+encoding//src/main/java/com/job/servlet/RecruiterApplicationsServlet.java=UTF-8
+encoding//src/main/java/com/job/servlet/RecruiterSessionCheckServlet.java=UTF-8
+encoding//src/main/java/com/job/servlet/ResumeDownloadServlet.java=UTF-8
+encoding//src/main/java/com/job/servlet/UserApplicationsServlet.java=UTF-8
+encoding//src/main/java/com/job/servlet/UserDashboardServlet.java=UTF-8

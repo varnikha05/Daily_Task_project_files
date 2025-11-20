@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Admins - Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap CSS -->
+    <link href="assets/css/app.css" rel="stylesheet">
+    <link href="assets/css/tailwind-lite.css" rel="stylesheet">
+    <link href="css/dataTables.bootstrap4.min.css" rel="stylesheet">
+    <link href="css/admin-dashboard.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- DataTables -->
+    <link rel="stylesheet" href="plugin/DataTables/datatables.min.css">
+    <script src="js/jquery.min.js"></script>
+    <script src="plugin/DataTables/datatables.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+</head>
+<body class="bg-gray-100">
+    <!-- Sidebar/Menu -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <a class="navbar-brand" href="admin_home.html">Admin Dashboard</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#adminSidebar" aria-controls="adminSidebar" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="adminSidebar">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item"><a class="nav-link" href="manage-users.html"><i class="fa fa-users"></i> Manage Users</a></li>
+                <li class="nav-item"><a class="nav-link" href="manage-recruiters.html"><i class="fa fa-user-tie"></i> Manage Recruiters</a></li>
+                <li class="nav-item"><a class="nav-link" href="manage-applications.html"><i class="fa fa-file-alt"></i> Manage Applications</a></li>
+                <li class="nav-item active"><a class="nav-link" href="manage-admins.html"><i class="fa fa-user-shield"></i> Manage Admins</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- Statistics Section -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card text-white bg-success mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fa fa-user-shield"></i> Total Admins</h5>
+                        <p class="card-text" id="totalAdmins">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-white bg-info mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fa fa-user-check"></i> Active Admins</h5>
+                        <p class="card-text" id="activeAdmins">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-white bg-danger mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fa fa-user-times"></i> Inactive Admins</h5>
+                        <p class="card-text" id="inactiveAdmins">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admins Table -->
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">Admins</h4>
+                <div>
+                    <button class="btn btn-primary" data-toggle="modal" data-target="#addAdminModal"><i class="fa fa-plus"></i> Add Admin</button>
+                    <button class="btn btn-success" id="exportExcelBtn"><i class="fa fa-file-excel"></i> Export to Excel</button>
+                </div>
+            </div>
+            <div class="card-body">
+                <table id="adminsTable" class="table table-striped table-bordered" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>Admin ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>Date Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Data will be loaded via AJAX -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Admin Modal -->
+    <div class="modal fade" id="addAdminModal" tabindex="-1" role="dialog" aria-labelledby="addAdminModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <form id="addAdminForm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addAdminModalLabel">Add Admin</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="addAdminName">Name</label>
+                            <input type="text" class="form-control" id="addAdminName" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="addAdminEmail">Email</label>
+                            <input type="email" class="form-control" id="addAdminEmail" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="addAdminStatus">Status</label>
+                            <select class="form-control" id="addAdminStatus" name="status" required>
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="addAdminDateCreated">Date Created</label>
+                            <input type="date" class="form-control" id="addAdminDateCreated" name="dateCreated" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary">Add Admin</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Admin Modal -->
+    <div class="modal fade" id="editAdminModal" tabindex="-1" role="dialog" aria-labelledby="editAdminModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <form id="editAdminForm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="editAdminModalLabel">Edit Admin</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="editAdminId" name="adminId">
+                        <div class="form-group">
+                            <label for="editAdminName">Name</label>
+                            <input type="text" class="form-control" id="editAdminName" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editAdminEmail">Email</label>
+                            <input type="email" class="form-control" id="editAdminEmail" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editAdminStatus">Status</label>
+                            <select class="form-control" id="editAdminStatus" name="status" required>
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="editAdminDateCreated">Date Created</label>
+                            <input type="date" class="form-control" id="editAdminDateCreated" name="dateCreated" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Admin Modal -->
+    <div class="modal fade" id="viewAdminModal" tabindex="-1" role="dialog" aria-labelledby="viewAdminModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="viewAdminModalLabel">Admin Details</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" id="viewAdminBody">
+                    <!-- Details will be loaded via JS -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Admin Modal -->
+    <div class="modal fade" id="deleteAdminModal" tabindex="-1" role="dialog" aria-labelledby="deleteAdminModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <form id="deleteAdminForm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="deleteAdminModalLabel">Delete Admin</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="deleteAdminId" name="adminId">
+                        <p>Are you sure you want to delete this admin?</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JS for DataTables and CRUD operations -->
+    <script>
+        $(document).ready(function() {
+            // Initialize DataTable
+            var table = $('#adminsTable').DataTable({
+                "ajax": {
+                    "url": "ManageAdminsServlet",
+                    "type": "GET",
+                    "dataSrc": ""
+                },
+                "columns": [
+                    { "data": "adminId" },
+                    { "data": "name" },
+                    { "data": "email" },
+                    { "data": "status" },
+                    { "data": "dateCreated" },
+                    {
+                        "data": null,
+                        "render": function(data, type, row) {
+                            return `
+                                <button class="btn btn-info btn-sm view-btn" data-id="${row.adminId}"><i class="fa fa-eye"></i></button>
+                                <button class="btn btn-warning btn-sm edit-btn" data-id="${row.adminId}"><i class="fa fa-edit"></i></button>
+                                <button class="btn btn-danger btn-sm delete-btn" data-id="${row.adminId}"><i class="fa fa-trash"></i></button>
+                            `;
+                        }
+                    }
+                ]
+            });
+
+            // Load statistics
+            function loadStatistics() {
+                $.get("AdminStatsServlet", function(stats) {
+                    $("#totalAdmins").text(stats.total);
+                    $("#activeAdmins").text(stats.active);
+                    $("#inactiveAdmins").text(stats.inactive);
+                });
+            }
+            loadStatistics();
+
+            // Export to Excel
+            $("#exportExcelBtn").click(function() {
+                window.location.href = "ExcelExportServlet?type=admins";
+            });
+
+            // Add Admin
+            $("#addAdminForm").submit(function(e) {
+                e.preventDefault();
+                $.ajax({
+                    url: "ManageAdminsServlet",
+                    type: "POST",
+                    data: $(this).serialize(),
+                    success: function() {
+                        $("#addAdminModal").modal('hide');
+                        table.ajax.reload();
+                        loadStatistics();
+                        $("#addAdminForm")[0].reset();
+                    }
+                });
+            });
+
+            // Edit Admin - open modal and fill data
+            $('#adminsTable tbody').on('click', '.edit-btn', function() {
+                var data = table.row($(this).parents('tr')).data();
+                $("#editAdminId").val(data.adminId);
+                $("#editAdminName").val(data.name);
+                $("#editAdminEmail").val(data.email);
+                $("#editAdminStatus").val(data.status);
+                $("#editAdminDateCreated").val(data.dateCreated);
+                $("#editAdminModal").modal('show');
+            });
+
+            // Edit Admin - submit changes
+            $("#editAdminForm").submit(function(e) {
+                e.preventDefault();
+                var formData = $(this).serialize() + "&_method=PUT";
+                $.ajax({
+                    url: "ManageAdminsServlet",
+                    type: "POST",
+                    data: formData,
+                    success: function() {
+                        $("#editAdminModal").modal('hide');
+                        table.ajax.reload();
+                        loadStatistics();
+                    }
+                });
+            });
+
+            // View Admin
+            $('#adminsTable tbody').on('click', '.view-btn', function() {
+                var data = table.row($(this).parents('tr')).data();
+                var html = `
+                    <p><strong>Admin ID:</strong> ${data.adminId}</p>
+                    <p><strong>Name:</strong> ${data.name}</p>
+                    <p><strong>Email:</strong> ${data.email}</p>
+                    <p><strong>Status:</strong> ${data.status}</p>
+                    <p><strong>Date Created:</strong> ${data.dateCreated}</p>
+                `;
+                $("#viewAdminBody").html(html);
+                $("#viewAdminModal").modal('show');
+            });
+
+            // Delete Admin - open modal
+            $('#adminsTable tbody').on('click', '.delete-btn', function() {
+                var data = table.row($(this).parents('tr')).data();
+                $("#deleteAdminId").val(data.adminId);
+                $("#deleteAdminModal").modal('show');
+            });
+
+            // Delete Admin - confirm
+            $("#deleteAdminForm").submit(function(e) {
+                e.preventDefault();
+                var adminId = $("#deleteAdminId").val();
+                $.ajax({
+                    url: "ManageAdminsServlet",
+                    type: "POST",
+                    data: { adminId: adminId, _method: "DELETE" },
+                    success: function() {
+                        $("#deleteAdminModal").modal('hide');
+                        table.ajax.reload();
+                        loadStatistics();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

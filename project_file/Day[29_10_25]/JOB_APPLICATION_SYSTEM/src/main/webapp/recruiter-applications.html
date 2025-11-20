@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Applications | Recruiter</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+ 
+  <!-- Your theme -->
+  <link rel="stylesheet" href="css/custom-bs.css" />
+  <link rel="stylesheet" href="css/style.css" />
+ 
+  <!-- Plugins (local copies you downloaded) -->
+  <link rel="stylesheet" href="plugin/plugin_project/jquery.dataTables.min.css" />
+  <link rel="stylesheet" href="plugin/plugin_project/select2.min.css" />
+  <link rel="stylesheet" href="plugin/plugin_project/flatpickr.min.css" />
+  <style>
+    .badge-status { background:#eef2ff; color:#3f51b5; padding:6px 10px; border-radius:12px; font-weight:600; }
+    .site-navbar { border-bottom:1px solid #eee; }
+    .dataTables_wrapper .dataTables_filter input { border:1px solid #ddd; border-radius:6px; padding:6px 8px; }
+    .modal .form-control, .select2-container--default .select2-selection--single { border-radius:8px; }
+    .select2-container { width:100%!important; }
+    .btn-icon { padding:4px 8px; }
+  </style>
+</head>
+<body>
+
+<header class="site-navbar mt-3">
+  <div class="container-fluid">
+    <div class="row align-items-center">
+      <div class="site-logo col-6"><a href="recruiter_dashboard.html">JobBoard</a></div>
+      <nav class="mx-auto site-navigation">
+        <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
+          <li><a href="recruiter_dashboard.html">Dashboard</a></li>
+          <li class="active"><a href="recruiter-applications.html">View Applications</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+ 
+<div class="container mt-4 mb-5">
+  <div class="card p-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4 class="mb-0">Applications for Your Jobs</h4>
+    </div>
+ 
+    <div id="emptyBox" class="alert alert-info" style="display:none">
+      No applications yet.
+    </div>
+ 
+    <div class="table-responsive">
+      <table class="table" id="appsTable">
+        <thead>
+        <tr>
+          <th>Job</th>
+          <th>Applicant</th>
+          <th>Email</th>
+          <th>Skills</th>
+          <th>Applied</th>
+          <th>Status</th>
+          <th>Interview Date</th>
+          <th>Final Result</th>
+          <th>Resume</th>
+          <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody><!-- filled by JS --></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+ 
+<footer class="site-footer text-center">
+  <p>&copy; <script>document.write(new Date().getFullYear());</script> JobBoard</p>
+</footer>
+ 
+<!-- Modals -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-md">
+    <div class="modal-content p-2">
+      <div class="modal-header">
+        <h5 class="modal-title">Update Application</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="editForm" onsubmit="return false" novalidate>
+          <input type="hidden" id="m_applicationId" name="applicationId">
+ 
+          <div class="form-group">
+            <label>Status</label>
+            <select id="m_status" name="status" class="form-control">
+              <option>Applied</option>
+              <option>Shortlisted</option>
+              <option>Selected</option>
+              <option>Rejected</option>
+            </select>
+          </div>
+ 
+          <div class="form-group">
+            <label>Interview Date</label>
+            <input type="text" id="m_interviewDate" name="interviewDate" class="form-control" placeholder="YYYY-MM-DD">
+            <small class="text-muted">Only needed if status is Shortlisted/Selected.</small>
+          </div>
+ 
+          <div class="form-group">
+            <label>Final Result</label>
+            <select id="m_finalResult" name="finalResult" class="form-control">
+              <option value="">-- Not decided --</option>
+              <option>Shortlisted</option>
+              <option>Selected</option>
+              <option>Rejected</option>
+              <option>On Hold</option>
+            </select>
+          </div>
+ 	<button  id="saveBtn" type="button"  class="btn btn-primary ">Save</button>
+ 	
+          
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<div class="modal fade" id="previewModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content p-2">
+      <div class="modal-header">
+        <h5 class="modal-title">Resume Preview</h5>
+        <button type="button" class="close" data-dismiss="modal">×</button>
+      </div>
+      <div class="modal-body" style="height:80vh;">
+        <iframe id="resumeFrame" src="" style="width:100%;height:100%;border:0;"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- Core JS -->
+<script src="js/jquery.min.js"></script>
+<script src="js/bootstrap.bundle.min.js"></script>
+
+<!-- Plugins (local) -->
+<script src="plugin/plugin_project/jquery.dataTables.min.js"></script>
+<script src="plugin/plugin_project/select2.min.js"></script>
+<script src="plugin/plugin_project/flatpickr.min.js"></script>
+ 
+
+<script>
+$(function () {
+  console.log("recruiter-applications: script start");
+
+
+  fetch("/JOB_APPLICATION_SYSTEM/RecruiterSessionCheckServlet", {
+    method: "GET",
+    credentials: "include"
+  })
+    .then(r => (r.ok ? r.json() : { loggedIn: false }))
+    .then(data => {
+      if (!data || !data.loggedIn) {
+        alert("Session expired. Please login.");
+        location.href =
+          "recruiter_login.html?redirect=" + encodeURIComponent(location.href);
+        return;
+      }
+      loadApplications();
+    })
+    .catch(err => {
+      console.error("Session check error:", err);
+      alert("Session check failed");
+      location.href =
+        "recruiter_login.html?redirect=" + encodeURIComponent(location.href);
+    });
+
+
+  function esc(s) { return s == null ? "" : String(s); }
+
+  function loadApplications() {
+    console.log("loadApplications()");
+    fetch("/JOB_APPLICATION_SYSTEM/RecruiterApplicationsServlet", {
+      method: "GET",
+      credentials: "include"
+    })
+      .then(r =>
+        r.ok ? r.json()
+             : r.text().then(t => { throw new Error("HTTP " + r.status + " " + t); })
+      )
+      .then(data => {
+        console.log("apps data:", data);
+        const list = (data && data.applications) ? data.applications : [];
+        const $tb = $("#appsTable tbody");
+        $tb.empty();
+
+        if (!list.length) {
+          $("#emptyBox").show();
+        } else {
+          $("#emptyBox").hide();
+        }
+
+        list.forEach(row => {
+          const hasResume = !!row.hasResume;
+          const previewBtn = hasResume
+            ? `<button class="btn btn-sm btn-outline-primary btn-icon js-preview" data-id="${row.applicationId}">Preview</button>`
+            : `<span class="text-muted">No file</span>`;
+          const downloadBtn = hasResume
+            ? `<a class="btn btn-sm btn-outline-secondary btn-icon" href="/JOB_APPLICATION_SYSTEM/ApplicationResumeDownloadServlet?applicationId=${row.applicationId}">Download</a>`
+            : ``;
+
+          $tb.append(`
+            <tr>
+              <td>${esc(row.jobTitle)}<br><small class="text-muted">${esc(row.companyName)} • ${esc(row.location)}</small></td>
+              <td>${esc(row.applicantName)}</td>
+              <td>${esc(row.applicantEmail)}</td>
+              <td>${esc(row.applicantSkills || "-")}</td>
+              <td>${esc(row.appliedDate || "-")}</td>
+              <td><span class="badge badge-status">${esc(row.status || "-")}</span></td>
+              <td>${esc(row.interviewDate || "-")}</td>
+              <td>${esc(row.finalResult || "-")}</td>
+              <td class="d-flex gap-1">${previewBtn} ${downloadBtn}</td>
+              <td>
+                <button class="btn btn-sm btn-success js-edit"
+                        data-id="${row.applicationId}"
+                        data-status="${esc(row.status || "")}"
+                        data-date="${esc(row.interviewDate || "")}"
+                        data-result="${esc(row.finalResult || "")}">
+                  Edit
+                </button>
+              </td>
+            </tr>
+          `);
+        });
+
+        
+        $("#appsTable th, #appsTable td").css("vertical-align", "middle");
+
+        // re-init DataTable AFTER rows are present
+        if ($.fn.DataTable.isDataTable("#appsTable")) {
+          $("#appsTable").DataTable().clear().destroy();
+        }
+        $("#appsTable").DataTable({
+          pageLength: 10,
+          order: [[4, "desc"]],
+          autoWidth: false
+        });
+      })
+      .catch(err => {
+        console.error("loadApplications error:", err);
+        alert("Failed to load applications");
+      });
+  }
+
+  $(document).on("click", ".js-preview", function () {
+    const id = $(this).data("id");
+    $("#resumeFrame").attr(
+      "src",
+      "/JOB_APPLICATION_SYSTEM/ApplicationResumePreviewServlet?applicationId=" + id
+    );
+    $("#previewModal").modal("show");
+  });
+
+  $(document).on("click", ".js-edit", function () {
+    const $b = $(this);
+    $("#m_applicationId").val($b.data("id"));
+    $("#m_status").val($b.data("status") || "Applied").trigger("change");
+    $("#m_interviewDate").val($b.data("date") || "");
+    $("#m_finalResult").val($b.data("result") || "").trigger("change");
+    $("#editModal").modal("show");
+  });
+
+  $("#m_status").select2({ minimumResultsForSearch: -1 });
+  $("#m_finalResult").select2({ minimumResultsForSearch: -1 });
+
+  var fp; // flatpickr instance
+  $(document).on("shown.bs.modal", "#editModal", function () {
+    if (fp) { try { fp.destroy(); } catch (e) {} }
+    fp = flatpickr("#m_interviewDate", {
+      dateFormat: "Y-m-d",
+      allowInput: true
+    });
+  });
+  $("#saveBtn").on("click", function (e) {
+	  e.preventDefault(); 
+	  e.stopPropagation();
+
+
+	    const form = new URLSearchParams();
+	    form.append("applicationId", $("#m_applicationId").val());
+	    form.append("status", $("#m_status").val());
+	    form.append("interviewDate", $("#m_interviewDate").val());
+	    form.append("finalResult", $("#m_finalResult").val());
+
+	    fetch("/JOB_APPLICATION_SYSTEM/UpdateApplicationServlet", {
+	        method: "POST",
+	        credentials: "include",
+	        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+	        body: form.toString()
+	    })
+	    .then(r=>r.ok ? r.json(): r.text().then(t=>{throw new Error(t || ("Http" +r.status));}))
+	    .then(j => {
+	        if (j.ok) {
+	            $("#editModal").modal("hide");
+	            loadApplications();
+	        } else {
+	            alert(j.error || "Update failed");
+	        }
+	    })
+	    .catch(err => {
+	        console.error(err);
+	        alert("Update failed");
+	    });
+
+	 
+	});
+
+});
+</script>
+ 
+</body>
+</html>
+ 

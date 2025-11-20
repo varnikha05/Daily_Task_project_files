@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recruiter Registration | JobBoard</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    header.site-navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: #fff;
+      border-bottom: 1px solid #ddd;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      padding: 15px 0;
+    }
+    header a {
+      text-decoration: none;
+      color: #89ba16;
+      font-weight: bold;
+    }
+    header nav a {
+      margin-left: 20px;
+      color: #424242;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    header nav a:hover {
+      color: #89ba16;
+    }
+    body {
+      padding-top: 90px;
+    }
+    footer {
+      background-color: #424242;
+      color: #fff;
+      text-align: center;
+      padding: 20px 0;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body class="bg-gray-100">
+
+  <header class="site-navbar">
+    <div class="container mx-auto flex justify-between items-center px-6">
+      <a href="index.html" class="text-2xl font-bold">JobBoard</a>
+      <nav>
+        <a href="index.html">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="flex items-center justify-center min-h-screen">
+    <div class="bg-white p-8 rounded-2xl shadow-lg w-full max-w-md">
+      <h2 class="text-2xl font-bold text-center text-blue-700 mb-6">Recruiter Registration</h2>
+
+      <form id="registerForm" action="AddRecruiterServlet" method="post" >
+
+        <label class="block font-medium text-gray-700">Recruiter Name <span class="text-red-500">*</span></label>
+        <input type="text" id="recruiter_name" name="recruiter_name" class="border border-gray-300 rounded-lg w-full p-2 focus:outline-blue-500" maxlength="100" placeholder="Enter recruiter name">
+        <small class="text-red-500 hidden" id="nameError"></small>
+
+        <label class="block font-medium text-gray-700 mt-3">Company Name <span class="text-red-500">*</span></label>
+        <input type="text" id="company_name" name="company_name" class="border border-gray-300 rounded-lg w-full p-2 focus:outline-blue-500" maxlength="150" placeholder="Enter company name">
+        <small class="text-red-500 hidden" id="companyError"></small>
+
+        <label class="block font-medium text-gray-700 mt-3">Email <span class="text-red-500">*</span></label>
+        <input type="email" id="email" name="email" class="border border-gray-300 rounded-lg w-full p-2 focus:outline-blue-500" placeholder="Enter your email">
+        <small class="text-red-500 hidden" id="emailError"></small>
+
+       
+        <label class="block font-medium text-gray-700 mt-3">Password <span class="text-red-500">*</span></label>
+        <input type="password" id="password" name="password" class="border border-gray-300 rounded-lg w-full p-2 focus:outline-blue-500" placeholder="Enter password">
+        <small class="text-red-500 hidden" id="passwordError"></small>
+
+       
+        <label class="block font-medium text-gray-700 mt-3">Phone <span class="text-red-500">*</span></label>
+        <input type="text" id="phone" name="phone" maxlength="10" class="border border-gray-300 rounded-lg w-full p-2 focus:outline-blue-500" placeholder="Enter phone number">
+        <small class="text-red-500 hidden" id="phoneError"></small>
+
+        <label class="block font-medium text-gray-700 mt-3">Designation</label>
+        <input type="text" id="designation" name="designation" class="border border-gray-300 rounded-lg w-full p-2 focus:outline-blue-500" placeholder="Enter designation">
+
+        <button type="button" id="registerBtn" class="w-full mt-5 bg-blue-600 text-white font-semibold py-2 rounded-lg hover:bg-blue-700">Register</button>
+
+        <p class="text-right text-sm mt-3"><a href="admin_home.html" class="text-[#89ba16] hover:underline">Back to Home</a></p>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 JobBoard. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    $(function () {
+      $("#recruiter_name").on("input", function () {
+        const name = $(this).val().trim();
+        if (name === "") {
+          $("#nameError").removeClass("hidden").text("Recruiter name should not be empty.");
+        } else if (!/^[A-Za-z\\s]{1,100}$/.test(name)) {
+          $("#nameError").removeClass("hidden").text("Only letters and spaces are allowed.");
+        } else {
+          $("#nameError").addClass("hidden");
+        }
+      });
+
+      // Email Validation
+      
+      $("#email").on("input", function () {
+      
+        const email = $(this).val();
+      
+        const valid = /^[a-zA-Z0-9._%+-]{2,}@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email);
+      
+        if (email === "") {
+      
+          $("#emailError").removeClass("hidden").text("Email should not be empty.");
+      
+        } else if (!valid) {
+      
+          $("#emailError").removeClass("hidden").text("Invalid email format (must include @ and domain).");
+      
+        } else {
+      
+          $("#emailError").addClass("hidden");
+      
+        }
+      
+      });
+      
+     
+      
+      // Password Validation
+      
+      $("#password").on("input", function () {
+      
+        const password = $(this).val();
+      
+        const valid = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\W).{6,}$/.test(password);
+      
+        if (password === "") {
+      
+          $("#passwordError").removeClass("hidden").text("Password should not be empty.");
+      
+        } else if (!valid) {
+      
+          $("#passwordError").removeClass("hidden").text("Password ≥6 chars, 1 uppercase, 1 lowercase & 1 special character.");
+      
+        } else {
+      
+          $("#passwordError").addClass("hidden");
+      
+        }
+      
+      });
+
+      // Phone Validation
+      
+      $("#phone").on("input", function () {
+      
+        let phone = $(this).val().replace(/\D/g, "");
+      
+        if (phone.length > 10) phone = phone.slice(0, 10);
+      
+        $(this).val(phone);
+      
+     
+      
+        if (phone === "") {
+      
+          $("#phoneError").removeClass("hidden").text("Phone should not be empty.");
+      
+        } else if (phone.length < 10) {
+      
+          $("#phoneError").removeClass("hidden").text("Phone must be 10 digits.");
+      
+        } else {
+      
+          $("#phoneError").addClass("hidden");
+      
+        }
+      
+      });
+      
+     
+
+      $("#company_name").on("input", function () {
+        const company = $(this).val().trim();
+        if (company === "") {
+          $("#companyError").removeClass("hidden").text("Company name should not be empty.");
+        } else {
+          $("#companyError").addClass("hidden");
+        }
+      });
+
+      $("#registerBtn").click(function () {
+        $("#registerForm").submit();
+      });
+
+      $("#registerForm").on("submit", function (e) {
+        e.preventDefault();
+
+        let valid = true;
+
+        const recruiterVal = $("#recruiter_name").val().trim();
+        if (recruiterVal === "" || !/^[A-Za-z\\s]{1,100}$/.test(recruiterVal)) {
+          valid = false;
+          $("#nameError").removeClass("hidden").text(recruiterVal === "" ? "Recruiter name should not be empty." : "Only letters and spaces are allowed.");
+        }
+
+        const companyVal = $("#company_name").val().trim();
+        if (companyVal === "") {
+          valid = false;
+          $("#companyError").removeClass("hidden").text("Company name should not be empty.");
+        }
+
+     // Email
+        
+        const emailVal = $("#email").val().trim();
+      
+        const emailValid = /^[a-zA-Z0-9._%+-]{2,}@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(emailVal);
+      
+        if (emailVal === "" || !emailValid) {
+      
+          valid = false;
+      
+          $("#emailError").removeClass("hidden").text(emailVal === "" ? "Email should not be empty." : "Invalid email format.");
+      
+        }
+      
+     
+      
+        // Password
+      
+        const passwordVal = $("#password").val();
+      
+        const passwordValid = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\W).{6,}$/.test(passwordVal);
+      
+        if (passwordVal === "" || !passwordValid) {
+      
+          valid = false;
+      
+          $("#passwordError").removeClass("hidden").text(passwordVal === "" ? "Password should not be empty." : "Password ≥6 chars, 1 uppercase, 1 lowercase & 1 special char.");
+      
+        }
+
+        const phoneVal = $("#phone").val();
+        if (phoneVal === "" || phoneVal.length !== 10) {
+          valid = false;
+          $("#phoneError").removeClass("hidden").text(phoneVal === "" ? "Phone should not be empty." : "Phone must be 10 digits.");
+        }
+
+        if (!valid) return;
+
+        const formData = new FormData(this);
+        $.ajax({
+          url: 'AddRecruiterServlet',
+          type: 'POST',
+          data: formData,
+          processData: false,
+          contentType: false,
+          success: function (response) {
+            if (response.trim() === "success") {
+              alert("Recruiter/Admin added successfully!");
+              $("#registerForm")[0].reset();
+              $("small").addClass("hidden");
+              window.location.href = "admin_home.html";
+            } else {
+              alert(response);
+            }
+          },
+          error: function () {
+            alert("Error occurred! Try again.");
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
